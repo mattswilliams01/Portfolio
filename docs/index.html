@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matthew Williams — Analytics &amp; Strategy</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#f4f5f7;color:#111827;display:flex;min-height:100vh}
+
+/* ── Sidebar ── */
+#sidebar{width:248px;min-width:248px;background:#185630;color:#fff;position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;z-index:200}
+.sb-brand{padding:28px 22px 22px;border-bottom:1px solid rgba(255,255,255,.14)}
+.sb-name{font-size:15px;font-weight:700;letter-spacing:.01em}
+.sb-sub{font-size:11px;color:rgba(255,255,255,.55);margin-top:3px;line-height:1.45}
+.sb-nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.38);padding:18px 22px 7px}
+.sb-nav{list-style:none;padding:0 10px 28px}
+.sb-nav li{margin-bottom:2px}
+.sb-btn{display:block;width:100%;text-align:left;background:transparent;border:none;color:rgba(255,255,255,.72);font-family:inherit;font-size:12.5px;line-height:1.4;padding:9px 12px;border-radius:6px;cursor:pointer;transition:background .13s,color .13s}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.sb-btn.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+.sb-num{display:block;font-size:10px;color:rgba(255,255,255,.38);margin-bottom:1px}
+
+/* ── Main ── */
+#main{margin-left:248px;flex:1;min-height:100vh}
+.section{display:none;min-height:100vh}
+.section.active{display:block}
+
+/* Section header */
+.sec-hdr{background:#fff;border-bottom:1px solid #e5e7eb;padding:36px 44px 28px}
+.proj-num{font-size:10.5px;font-weight:700;color:#185630;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.proj-title{font-size:22px;font-weight:700;color:#111827;line-height:1.3;margin-bottom:14px}
+.proj-desc{font-size:13.5px;color:#374151;line-height:1.82;max-width:700px}
+
+/* Section body */
+.sec-body{padding:28px 44px 52px}
+
+/* Demo wrapper */
+.demo-wrap{background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
+.demo-bar{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid #e5e7eb;background:#f9fafb}
+.demo-bar-title{font-size:12.5px;font-weight:600;color:#374151;flex:1}
+.badge-live{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:3px 9px;border-radius:4px;background:#dcfce7;color:#166534;border:1px solid #86efac}
+.badge-poc{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:3px 9px;border-radius:4px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
+
+/* ── Project 2 Charts ── */
+.p2-inner{padding:20px 24px 28px}
+.p2-controls{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.p2-controls label{font-size:13px;font-weight:600;color:#374151}
+.p2-sel{border:1px solid #d1d5db;border-radius:5px;padding:6px 10px;font-size:13px;color:#111827;background:#fff;cursor:pointer;outline:none;font-family:inherit}
+.p2-sel:focus{border-color:#185630}
+.p2-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+.chart-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:7px;padding:16px 18px}
+.chart-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b7280;margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.bar-lbl{font-size:11px;color:#6b7280;width:156px;flex-shrink:0;line-height:1.3}
+.bar-track{flex:1;background:#e5e7eb;border-radius:3px;height:15px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width .35s ease}
+.bar-val{font-size:11px;font-weight:700;color:#374151;width:24px;text-align:right;flex-shrink:0}
+.comp-legend{display:flex;gap:14px;margin-bottom:10px}
+.comp-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;margin-top:1px}
+.comp-legend-lbl{font-size:11px;color:#6b7280;display:flex;align-items:center;gap:5px}
+.comp-metric{margin-bottom:12px}
+.comp-metric-label{font-size:12px;font-weight:500;color:#374151;margin-bottom:5px}
+.comp-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.comp-tag{font-size:10px;color:#9ca3af;width:52px;flex-shrink:0}
+.align-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.align-row:last-child{border-bottom:none}
+.align-name{font-size:12px;color:#374151;font-weight:500;width:130px;flex-shrink:0}
+.align-count{font-size:12px;font-weight:700;color:#185630;width:28px;text-align:right;flex-shrink:0}
+.insights-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:14px 16px}
+.insights-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#166534;margin-bottom:8px}
+.insight-item{font-size:12.5px;color:#374151;line-height:1.6;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.insight-item:last-child{border-bottom:none}
+.insight-item::before{content:'→ ';color:#185630;font-weight:700}
+
+/* ── Project 3 GPTW ── */
+.gptw-inner{padding:20px 24px 28px}
+.gptw-context{background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:12px 16px;margin-bottom:18px;font-size:12.5px;color:#6b7280;line-height:1.6}
+.gptw-dept-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#185630;margin-bottom:8px}
+.gptw-table{width:100%;border-collapse:collapse;font-size:13px}
+.gptw-table th{background:#f9fafb;padding:9px 12px;text-align:left;border-bottom:2px solid #e5e7eb;font-size:10.5px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.gptw-table td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.gptw-table tr:last-child td{border-bottom:none}
+.gptw-table tr:hover td{background:#fafafa}
+.score-cell{font-weight:700;color:#111827}
+.dist-cell{font-size:12px;color:#6b7280}
+.dist-pos{color:#16a34a;font-weight:600}
+.dist-neg{color:#dc2626;font-weight:600}
+.flag-s{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:700;background:#dcfce7;color:#166534}
+.flag-w{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:700;background:#fef9c3;color:#854d0e}
+.flag-c{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:700;background:#ffedd5;color:#9a3412}
+.flag-p{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:700;background:#fee2e2;color:#991b1b}
+.yoy-up{color:#16a34a;font-weight:700;font-size:12px}
+.yoy-dn{color:#dc2626;font-weight:700;font-size:12px}
+.yoy-fl{color:#9ca3af;font-size:12px}
+
+/* ── Project 4 Nine-Box ── */
+.nb-inner{padding:24px}
+.nb-layout{display:flex;gap:24px;align-items:flex-start}
+.nb-left{flex-shrink:0}
+.nb-y-wrap{display:flex;align-items:center;gap:8px}
+.nb-y-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#6b7280;white-space:nowrap}
+.nb-grid{display:grid;grid-template-columns:repeat(3,118px);grid-template-rows:repeat(3,96px);gap:3px}
+.nb-cell{border-radius:5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;text-align:center;transition:transform .1s,box-shadow .15s;position:relative}
+.nb-cell:hover{transform:scale(1.04);box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:5}
+.nb-cell.selected{box-shadow:0 0 0 3px #185630,0 4px 14px rgba(0,0,0,.18);z-index:5}
+.nb-cell-name{font-size:10px;font-weight:700;line-height:1.2}
+.nb-cell-count{font-size:20px;font-weight:800;margin-top:3px;line-height:1}
+.nb-x-labels{display:flex;margin-top:5px;padding-left:0}
+.nb-x-lbl{width:118px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b7280}
+.nb-x-title{text-align:center;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-top:4px}
+.nb-detail{flex:1;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:22px;min-height:320px}
+.nb-detail-placeholder{color:#9ca3af;font-size:13px;font-style:italic;display:flex;align-items:center;justify-content:center;min-height:200px}
+.nb-placement{font-size:15px;font-weight:700;color:#111827;margin-bottom:3px}
+.nb-placement-sub{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#185630;margin-bottom:14px}
+.nb-profile{font-size:13px;color:#374151;line-height:1.75;padding:12px 14px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;margin-bottom:14px}
+.nb-track-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b7280;margin-bottom:6px}
+.nb-track-badge{display:inline-block;padding:6px 14px;background:#185630;color:#fff;border-radius:5px;font-size:13px;font-weight:600}
+
+/* ── Project 5 Leadership ── */
+.ldf-inner{display:flex;min-height:480px}
+.ldf-sidebar{width:198px;min-width:198px;border-right:1px solid #e5e7eb;background:#f9fafb;display:flex;flex-direction:column}
+.ldf-sb-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#9ca3af;padding:14px 14px 6px}
+.ldf-sb-divider{border:none;border-top:1px solid #e5e7eb;margin:4px 0}
+.ldf-tab{display:block;width:100%;text-align:left;background:transparent;border:none;font-family:inherit;font-size:12px;font-weight:500;color:#374151;padding:9px 14px;cursor:pointer;transition:background .13s,color .13s;line-height:1.35}
+.ldf-tab:hover{background:#e5e7eb;color:#111827}
+.ldf-tab.active{background:#185630;color:#fff;font-weight:600}
+.ldf-tab .ldf-tab-num{font-size:10px;opacity:.55;display:block;margin-bottom:1px}
+.ldf-content{flex:1;padding:26px 28px;overflow-y:auto}
+.ldf-panel{display:none}
+.ldf-panel.active{display:block}
+.ldf-panel-title{font-size:16px;font-weight:700;color:#111827;margin-bottom:3px}
+.ldf-panel-sub{font-size:12px;color:#6b7280;margin-bottom:16px;line-height:1.5}
+.ldf-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ldf-info-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:11px 13px}
+.ldf-info-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#9ca3af;margin-bottom:4px}
+.ldf-info-val{font-size:12.5px;color:#374151;line-height:1.5}
+.curr-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b7280;margin-bottom:8px}
+.curr-list{list-style:none}
+.curr-item{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:12.5px;color:#374151;line-height:1.5}
+.curr-item:last-child{border-bottom:none}
+.curr-dot{width:6px;height:6px;background:#185630;border-radius:50%;flex-shrink:0;margin-top:5px}
+/* Axiom panel */
+.axiom-section{margin-top:8px}
+.axiom-section-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#185630;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #185630}
+.axiom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.axiom-card{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:9px 11px;cursor:pointer;transition:border-color .13s,background .13s}
+.axiom-card:hover{border-color:#185630}
+.axiom-card.selected{border-color:#185630;background:#f0fdf4}
+.axiom-card-title{font-size:11.5px;font-weight:600;color:#111827;margin-bottom:1px}
+.axiom-card-type{font-size:10px;color:#9ca3af}
+.axiom-detail-box{background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:13px 15px;font-size:13px;color:#374151;line-height:1.65;min-height:52px}
+.axiom-detail-empty{color:#9ca3af;font-style:italic}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  #sidebar{width:200px;min-width:200px}
+  #main{margin-left:200px}
+  .sec-hdr,.sec-body{padding:22px}
+  .p2-grid{grid-template-columns:1fr}
+  .nb-layout{flex-direction:column}
+}
+@media(max-width:680px){
+  body{flex-direction:column}
+  #sidebar{width:100%;height:auto;position:relative;min-width:unset}
+  #main{margin-left:0}
+  .ldf-inner{flex-direction:column}
+  .ldf-sidebar{width:100%;border-right:none;border-bottom:1px solid #e5e7eb}
+  .axiom-grid{grid-template-columns:1fr 1fr}
+  .ldf-info-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ SIDEBAR ═══════════════════════════════ -->
+<aside id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-name">Matthew Williams</div>
+    <div class="sb-sub">People Analytics &amp; Strategy</div>
+  </div>
+  <div class="sb-nav-label">Projects</div>
+  <ul class="sb-nav">
+    <li><button class="sb-btn active" onclick="showSection('p1',this)"><span class="sb-num">01</span>Acuity Scoring Dashboard</button></li>
+    <li><button class="sb-btn" onclick="showSection('p2',this)"><span class="sb-num">02</span>Performance Assessment Workbooks</button></li>
+    <li><button class="sb-btn" onclick="showSection('p3',this)"><span class="sb-num">03</span>GPTW Analytics Framework</button></li>
+    <li><button class="sb-btn" onclick="showSection('p4',this)"><span class="sb-num">04</span>9-Box Succession Planning</button></li>
+    <li><button class="sb-btn" onclick="showSection('p5',this)"><span class="sb-num">05</span>Leadership Development Framework</button></li>
+  </ul>
+</aside>
+
+<!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
+<main id="main">
+
+<!-- ── PROJECT 1 ── -->
+<div id="p1" class="section active">
+  <div class="sec-hdr">
+    <div class="proj-num">Project 01</div>
+    <h1 class="proj-title">Acuity Scoring Dashboard</h1>
+    <p class="proj-desc">PCT assignments in inpatient rehabilitation are made by headcount only — a methodology that creates invisible workload inequity absorbed by therapy staff and never captured in existing data. This tool uses 19 structured EHR inputs to generate patient-level demand scores and distribute assignments by complexity across three configurable weighting models, with a therapy scheduling support view built in. Built entirely from existing structured data; no new collection required.</p>
+  </div>
+  <div class="sec-body">
+    <div class="demo-wrap">
+      <div class="demo-bar">
+        <span class="demo-bar-title">Morning Prep Demand Tool</span>
+        <span class="badge-live">Live Tool</span>
+      </div>
+      <div style="padding:0">
+        <iframe id="acuity-frame" style="width:100%;height:780px;border:none;display:block" title="Acuity Scoring Dashboard"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROJECT 2 ── -->
+<div id="p2" class="section">
+  <div class="sec-hdr">
+    <div class="proj-num">Project 02</div>
+    <h1 class="proj-title">Performance Assessment Workbooks</h1>
+    <p class="proj-desc">Annual performance assessment exports from UKG arrived as flat, unanalyzed data with no department-level insight. This reusable template automates visualization and analysis of that data, producing individual reports for 20+ departments — each with score distributions, trends, and recommended action items — without manual rebuilding for each team.</p>
+  </div>
+  <div class="sec-body">
+    <div class="demo-wrap">
+      <div class="demo-bar">
+        <span class="demo-bar-title">Department Performance Report</span>
+        <span class="badge-poc">Proof of Concept</span>
+      </div>
+      <div class="p2-inner">
+        <div class="p2-controls">
+          <label for="dept-sel">Department:</label>
+          <select id="dept-sel" class="p2-sel" onchange="renderP2()">
+            <option>Nursing</option>
+            <option>Physical Therapy</option>
+            <option>Occupational Therapy</option>
+            <option>Social Work</option>
+            <option>Case Management</option>
+            <option>Pharmacy</option>
+            <option>Dietary</option>
+            <option>Administration</option>
+          </select>
+          <span id="p2-n" style="font-size:12px;color:#9ca3af;margin-left:4px"></span>
+        </div>
+        <div class="p2-grid">
+          <!-- Score Distribution -->
+          <div class="chart-card">
+            <div class="chart-label">Score Distribution</div>
+            <div id="dist-chart"></div>
+          </div>
+          <!-- Self vs Manager -->
+          <div class="chart-card">
+            <div class="chart-label">Self vs. Manager Rating</div>
+            <div class="comp-legend">
+              <span class="comp-legend-lbl"><span class="comp-dot" style="background:#185630"></span>Manager</span>
+              <span class="comp-legend-lbl"><span class="comp-dot" style="background:#6b7280"></span>Self</span>
+            </div>
+            <div id="comp-chart"></div>
+          </div>
+          <!-- Alignment Gap -->
+          <div class="chart-card">
+            <div class="chart-label">Rating Alignment Gap</div>
+            <div id="align-chart"></div>
+          </div>
+          <!-- Insights -->
+          <div class="insights-box">
+            <div class="insights-label">Generated Insights</div>
+            <div id="insights-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROJECT 3 ── -->
+<div id="p3" class="section">
+  <div class="sec-hdr">
+    <div class="proj-num">Project 03</div>
+    <h1 class="proj-title">GPTW Analytics Framework</h1>
+    <p class="proj-desc">Raw Great Place to Work survey data across 60 statements and 35 departments produces no natural prioritization signal. This infrastructure transforms that export into structured, navigable workbooks where each department's strengths and focus areas surface immediately — benchmarked against peer averages, prior year results, and org-wide scores — so leadership and managers can see exactly where attention is needed without digging through raw data.</p>
+  </div>
+  <div class="sec-body">
+    <div class="demo-wrap">
+      <div class="demo-bar">
+        <span class="demo-bar-title">Department Survey Results — Sample Output</span>
+        <span class="badge-poc">Proof of Concept</span>
+      </div>
+      <div class="gptw-inner">
+        <div class="gptw-context">
+          The framework covers 35 departments across 60 survey statements. Each department workbook is auto-generated from the raw export with no manual rebuilding. The table below shows a representative department output. Flag tiers are calculated relative to org-wide averages: <strong>Strength</strong> (+4 or more), <strong>Watch</strong> (±3 pts), <strong>Concern</strong> (4–7 below), <strong>Priority</strong> (8+ below).
+        </div>
+        <div class="gptw-dept-label">Sample Department — 2024 Results (n = 37)</div>
+        <table class="gptw-table">
+          <thead>
+            <tr>
+              <th>Statement Category</th>
+              <th>Dept Score</th>
+              <th>Org Avg</th>
+              <th>Distance</th>
+              <th>Flag</th>
+              <th>YoY</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>My Manager</td><td class="score-cell">82%</td><td class="dist-cell">78%</td><td class="dist-pos">+4 pts</td><td><span class="flag-s">Strength</span></td><td class="yoy-up">▲ 3%</td></tr>
+            <tr><td>Leadership</td><td class="score-cell">70%</td><td class="dist-cell">74%</td><td class="dist-neg">−4 pts</td><td><span class="flag-c">Concern</span></td><td class="yoy-dn">▼ 2%</td></tr>
+            <tr><td>Inclusive Culture</td><td class="score-cell">85%</td><td class="dist-cell">80%</td><td class="dist-pos">+5 pts</td><td><span class="flag-s">Strength</span></td><td class="yoy-up">▲ 5%</td></tr>
+            <tr><td>Fairness &amp; Equity</td><td class="score-cell">65%</td><td class="dist-cell">73%</td><td class="dist-neg">−8 pts</td><td><span class="flag-p">Priority</span></td><td class="yoy-dn">▼ 4%</td></tr>
+            <tr><td>Pride in Work</td><td class="score-cell">88%</td><td class="dist-cell">83%</td><td class="dist-pos">+5 pts</td><td><span class="flag-s">Strength</span></td><td class="yoy-up">▲ 6%</td></tr>
+            <tr><td>Team Camaraderie</td><td class="score-cell">77%</td><td class="dist-cell">75%</td><td class="dist-pos">+2 pts</td><td><span class="flag-w">Watch</span></td><td class="yoy-up">▲ 1%</td></tr>
+            <tr><td>Innovation &amp; Ideas</td><td class="score-cell">74%</td><td class="dist-cell">73%</td><td class="dist-pos">+1 pt</td><td><span class="flag-w">Watch</span></td><td class="yoy-up">▲ 2%</td></tr>
+            <tr><td>Work-Life Balance</td><td class="score-cell">62%</td><td class="dist-cell">70%</td><td class="dist-neg">−8 pts</td><td><span class="flag-p">Priority</span></td><td class="yoy-dn">▼ 6%</td></tr>
+            <tr><td>Recognition &amp; Feedback</td><td class="score-cell">71%</td><td class="dist-cell">74%</td><td class="dist-neg">−3 pts</td><td><span class="flag-w">Watch</span></td><td class="yoy-dn">▼ 1%</td></tr>
+            <tr><td>Growth &amp; Development</td><td class="score-cell">79%</td><td class="dist-cell">76%</td><td class="dist-pos">+3 pts</td><td><span class="flag-w">Watch</span></td><td class="yoy-up">▲ 4%</td></tr>
+            <tr><td>Resources &amp; Tools</td><td class="score-cell">81%</td><td class="dist-cell">75%</td><td class="dist-pos">+6 pts</td><td><span class="flag-s">Strength</span></td><td class="yoy-up">▲ 3%</td></tr>
+            <tr><td>Safety &amp; Wellbeing</td><td class="score-cell">84%</td><td class="dist-cell">80%</td><td class="dist-pos">+4 pts</td><td><span class="flag-s">Strength</span></td><td class="yoy-up">▲ 2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROJECT 4 ── -->
+<div id="p4" class="section">
+  <div class="sec-hdr">
+    <div class="proj-num">Project 04</div>
+    <h1 class="proj-title">9-Box Succession Planning Tool</h1>
+    <p class="proj-desc">Without a structured mechanism for assessing potential, talent conversations tend to be informal and inconsistent. This department-level tool scores employees across six competency dimensions, automates 9-box placement, and maps individuals directly to development tracks — giving managers a repeatable process that connects assessment to action.</p>
+  </div>
+  <div class="sec-body">
+    <div class="demo-wrap">
+      <div class="demo-bar">
+        <span class="demo-bar-title">9-Box Talent Grid — click any cell</span>
+        <span class="badge-poc">Proof of Concept</span>
+      </div>
+      <div class="nb-inner">
+        <div class="nb-layout">
+          <div class="nb-left">
+            <div class="nb-y-wrap">
+              <div class="nb-y-label">Potential →</div>
+              <div>
+                <div id="nb-grid" class="nb-grid"></div>
+                <div class="nb-x-labels">
+                  <div class="nb-x-lbl">Low</div>
+                  <div class="nb-x-lbl">Moderate</div>
+                  <div class="nb-x-lbl">High</div>
+                </div>
+                <div class="nb-x-title">Performance →</div>
+              </div>
+            </div>
+          </div>
+          <div class="nb-detail" id="nb-detail">
+            <div class="nb-detail-placeholder">Select a cell to view placement profile and development track.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROJECT 5 ── -->
+<div id="p5" class="section">
+  <div class="sec-hdr">
+    <div class="proj-num">Project 05</div>
+    <h1 class="proj-title">Leadership Development Framework</h1>
+    <p class="proj-desc">Succession planning only works if development infrastructure exists to act on what the talent assessment surfaces. This four-level framework provides that infrastructure, with curriculum built at each level to match where employees sit in the 9-box. The Axiom Financial Reports Guide represents the framework in action: a self-contained, navigable reference tool that scales financial literacy across the supervisor population without recurring finance team involvement.</p>
+  </div>
+  <div class="sec-body">
+    <div class="demo-wrap">
+      <div class="demo-bar">
+        <span class="demo-bar-title">Framework Navigator</span>
+        <span class="badge-poc">Proof of Concept</span>
+      </div>
+      <div class="ldf-inner">
+        <!-- LDF Sidebar -->
+        <div class="ldf-sidebar">
+          <div class="ldf-sb-label">Framework Levels</div>
+          <button class="ldf-tab active" onclick="showLDF('ldf1',this)"><span class="ldf-tab-num">Level 1</span>Professional Skills Toolkit</button>
+          <button class="ldf-tab" onclick="showLDF('ldf2',this)"><span class="ldf-tab-num">Level 2</span>Emerging Leadership</button>
+          <button class="ldf-tab" onclick="showLDF('ldf3',this)"><span class="ldf-tab-num">Level 3</span>Front-Line Leadership</button>
+          <button class="ldf-tab" onclick="showLDF('ldf4',this)"><span class="ldf-tab-num">Level 4</span>Strategic Leadership</button>
+          <hr class="ldf-sb-divider" style="margin:8px 0">
+          <div class="ldf-sb-label">Framework in Action</div>
+          <button class="ldf-tab" onclick="showLDF('ldf5',this)"><span class="ldf-tab-num">Reference Tool</span>Financial Literacy Guide</button>
+        </div>
+        <!-- LDF Content -->
+        <div class="ldf-content">
+
+          <div id="ldf1" class="ldf-panel active">
+            <div class="ldf-panel-title">Professional Skills Toolkit</div>
+            <div class="ldf-panel-sub">Foundation-level development for all staff, regardless of role or tenure.</div>
+            <div class="ldf-info-grid">
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">Designed For</div>
+                <div class="ldf-info-val">All employees — entry-level through experienced individual contributors</div>
+              </div>
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">What It Develops</div>
+                <div class="ldf-info-val">Core professional competencies: communication, accountability, productivity, and data literacy</div>
+              </div>
+            </div>
+            <div class="curr-label">Sample Curriculum</div>
+            <ul class="curr-list">
+              <li class="curr-item"><span class="curr-dot"></span>Goal Setting &amp; Performance Planning</li>
+              <li class="curr-item"><span class="curr-dot"></span>Effective Written and Verbal Communication</li>
+              <li class="curr-item"><span class="curr-dot"></span>Time and Priority Management</li>
+              <li class="curr-item"><span class="curr-dot"></span>Data Literacy for Non-Analysts</li>
+              <li class="curr-item"><span class="curr-dot"></span>Introduction to Quality Improvement Tools</li>
+            </ul>
+          </div>
+
+          <div id="ldf2" class="ldf-panel">
+            <div class="ldf-panel-title">Emerging Leadership</div>
+            <div class="ldf-panel-sub">For high-potential individual contributors exploring or preparing for a supervisory path.</div>
+            <div class="ldf-info-grid">
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">Designed For</div>
+                <div class="ldf-info-val">High-potential ICs identified through the 9-box process as Hidden Gems or Rising Stars</div>
+              </div>
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">What It Develops</div>
+                <div class="ldf-info-val">Leadership mindset, influence without authority, interpersonal effectiveness, and team dynamics</div>
+              </div>
+            </div>
+            <div class="curr-label">Sample Curriculum</div>
+            <ul class="curr-list">
+              <li class="curr-item"><span class="curr-dot"></span>Leading Without a Title</li>
+              <li class="curr-item"><span class="curr-dot"></span>Constructive Conflict Resolution</li>
+              <li class="curr-item"><span class="curr-dot"></span>Introduction to Project Management</li>
+              <li class="curr-item"><span class="curr-dot"></span>Giving and Receiving Feedback</li>
+              <li class="curr-item"><span class="curr-dot"></span>Emotional Intelligence at Work</li>
+            </ul>
+          </div>
+
+          <div id="ldf3" class="ldf-panel">
+            <div class="ldf-panel-title">Front-Line Leadership</div>
+            <div class="ldf-panel-sub">For supervisors and team leads with direct reports and day-to-day operational responsibility.</div>
+            <div class="ldf-info-grid">
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">Designed For</div>
+                <div class="ldf-info-val">Current supervisors and team leads, including Core Contributors and High Performers from the 9-box</div>
+              </div>
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">What It Develops</div>
+                <div class="ldf-info-val">People management, accountability structures, performance documentation, and operational leadership</div>
+              </div>
+            </div>
+            <div class="curr-label">Sample Curriculum</div>
+            <ul class="curr-list">
+              <li class="curr-item"><span class="curr-dot"></span>Performance Management &amp; Documentation</li>
+              <li class="curr-item"><span class="curr-dot"></span>Running Effective Team Meetings</li>
+              <li class="curr-item"><span class="curr-dot"></span>Onboarding and Staff Development</li>
+              <li class="curr-item"><span class="curr-dot"></span>Navigating HR Processes</li>
+              <li class="curr-item"><span class="curr-dot"></span>Budget Awareness for Supervisors</li>
+            </ul>
+          </div>
+
+          <div id="ldf4" class="ldf-panel">
+            <div class="ldf-panel-title">Strategic Leadership</div>
+            <div class="ldf-panel-sub">For senior managers, directors, and high-potential leaders on an accelerated development track.</div>
+            <div class="ldf-info-grid">
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">Designed For</div>
+                <div class="ldf-info-val">Senior managers, directors, and Stars or Rising Stars identified for succession to senior roles</div>
+              </div>
+              <div class="ldf-info-card">
+                <div class="ldf-info-lbl">What It Develops</div>
+                <div class="ldf-info-val">Strategic thinking, cross-functional leadership, organizational stewardship, and executive communication</div>
+              </div>
+            </div>
+            <div class="curr-label">Sample Curriculum</div>
+            <ul class="curr-list">
+              <li class="curr-item"><span class="curr-dot"></span>Strategic Planning Fundamentals</li>
+              <li class="curr-item"><span class="curr-dot"></span>Financial Literacy for Leaders</li>
+              <li class="curr-item"><span class="curr-dot"></span>Leading Through Change</li>
+              <li class="curr-item"><span class="curr-dot"></span>Talent Pipeline Development</li>
+              <li class="curr-item"><span class="curr-dot"></span>Stakeholder and Executive Communication</li>
+            </ul>
+          </div>
+
+          <div id="ldf5" class="ldf-panel">
+            <div class="ldf-panel-title">Framework in Action: Financial Literacy Guide</div>
+            <div class="ldf-panel-sub">A self-contained reference tool for the Axiom financial reporting suite — built for the supervisor population so financial literacy scales without recurring finance team involvement. Click a report type to see when and how to use it.</div>
+            <div class="axiom-section">
+              <div class="axiom-section-lbl">Axiom Financial Reports — 9 Report Types</div>
+              <div class="axiom-grid" id="axiom-grid"></div>
+              <div class="axiom-detail-box" id="axiom-detail"><span class="axiom-detail-empty">Select a report type above.</span></div>
+            </div>
+          </div>
+
+        </div><!-- /ldf-content -->
+      </div><!-- /ldf-inner -->
+    </div>
+  </div>
+</div>
+
+</main><!-- /main -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.sb-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════
+// PROJECT 2 — Performance Assessment
+// ═══════════════════════════════════════════════════════
+var p2Data = {
+  'Nursing':            { n:37, dist:[3,17,12,5],  self:3.2, mgr:2.9, align:[23,10,4],  insights:['3 employees rated Inconsistently Meets Standards — recommend targeted development conversations with direct supervisors.','Self-ratings average 0.3 points above manager ratings — consider rating calibration in the next review cycle.','14 of 37 employees (38%) show some degree of rating misalignment.'] },
+  'Physical Therapy':   { n:23, dist:[1,9,9,4],    self:3.4, mgr:3.3, align:[18,4,1],   insights:['Strongest alignment ratio across departments — 78% of employees fully aligned.','No employees in the Exceeds High Standards Regularly category with a large alignment gap.','57% at Meets High Standards or above — above-average distribution.'] },
+  'Occupational Therapy':{ n:18, dist:[2,7,7,2],   self:3.1, mgr:2.8, align:[12,5,1],   insights:['Self-ratings exceed manager ratings by 0.3 points — recommend reviewing rating criteria in team meetings.','2 employees rated Inconsistently Meets Standards — ensure development plans are in place.','Rating distribution closely mirrors organizational average.'] },
+  'Social Work':        { n:12, dist:[1,5,4,2],    self:3.0, mgr:3.1, align:[9,2,1],    insights:['Manager ratings slightly exceed self-ratings — rare pattern suggesting conservative self-assessment tendencies.','75% of employees are aligned or showing only a moderate gap.','Small department size — individual outliers can significantly shift distribution metrics.'] },
+  'Case Management':    { n:9,  dist:[0,4,3,2],    self:3.3, mgr:3.2, align:[7,2,0],    insights:['No employees rated Inconsistently Meets Standards.','No large alignment gaps detected — indicates effective ongoing feedback practices.','78% fully aligned — highest alignment ratio across all departments.'] },
+  'Pharmacy':           { n:14, dist:[2,6,4,2],    self:2.9, mgr:2.7, align:[9,4,1],    insights:['57% at Meets Standards or below — recommend department-level performance review.','Self-ratings exceed manager ratings by 0.2 points across the department.','5 employees show moderate to large alignment gaps — structured feedback sessions recommended.'] },
+  'Dietary':            { n:16, dist:[4,8,3,1],    self:2.8, mgr:2.6, align:[10,4,2],   insights:['4 employees rated Inconsistently Meets Standards — highest count across departments; priority for action.','Department average (2.6) is below organizational benchmark — escalate to director.','6 of 16 employees show meaningful alignment gaps requiring structured conversations.'] },
+  'Administration':     { n:11, dist:[1,4,4,2],    self:3.2, mgr:3.0, align:[8,2,1],    insights:['Balanced distribution — 55% at Meets High Standards or above.','Minor self-rating inflation of 0.2 points relative to manager ratings.','Strong overall alignment with only 1 large gap identified.'] }
+};
+
+var distLabels = ['Inconsistently Meets Standards','Meets Standards','Meets High Standards','Exceeds High Standards Regularly'];
+var distColors = ['#dc2626','#6b7280','#2563eb','#185630'];
+var alignLabels = ['Aligned','Moderate Gap','Large Gap'];
+var alignColors = ['#185630','#d97706','#dc2626'];
+
+function renderP2() {
+  var dept = document.getElementById('dept-sel').value;
+  var d = p2Data[dept];
+  document.getElementById('p2-n').textContent = 'n = ' + d.n;
+
+  // Distribution
+  var maxDist = Math.max.apply(null, d.dist);
+  var distHtml = '';
+  for (var i = 0; i < 4; i++) {
+    var pct = maxDist > 0 ? Math.round(d.dist[i] / maxDist * 100) : 0;
+    distHtml += '<div class="bar-row">' +
+      '<span class="bar-lbl">' + distLabels[i] + '</span>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + distColors[i] + '"></div></div>' +
+      '<span class="bar-val">' + d.dist[i] + '</span></div>';
+  }
+  document.getElementById('dist-chart').innerHTML = distHtml;
+
+  // Self vs Manager (scale 1–4)
+  var compHtml =
+    '<div class="comp-metric"><div class="comp-metric-label">Average Rating Score (1–4 scale)</div>' +
+    '<div class="comp-row"><span class="comp-tag">Manager</span><div class="bar-track" style="flex:1"><div class="bar-fill" style="width:' + (d.mgr/4*100).toFixed(1) + '%;background:#185630"></div></div><span class="bar-val">' + d.mgr.toFixed(1) + '</span></div>' +
+    '<div class="comp-row"><span class="comp-tag">Self</span><div class="bar-track" style="flex:1"><div class="bar-fill" style="width:' + (d.self/4*100).toFixed(1) + '%;background:#6b7280"></div></div><span class="bar-val">' + d.self.toFixed(1) + '</span></div>' +
+    '</div>' +
+    '<div style="margin-top:14px;padding-top:12px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280">' +
+    'Gap: <strong style="color:' + (Math.abs(d.self-d.mgr)>=0.3?'#dc2626':'#374151') + '">' + (d.self>d.mgr?'+':'') + (d.self-d.mgr).toFixed(1) + '</strong> (self vs. manager)' +
+    '</div>';
+  document.getElementById('comp-chart').innerHTML = compHtml;
+
+  // Alignment
+  var maxAlign = Math.max.apply(null, d.align);
+  var alignHtml = '';
+  for (var j = 0; j < 3; j++) {
+    var ap = maxAlign > 0 ? Math.round(d.align[j] / maxAlign * 100) : 0;
+    alignHtml += '<div class="align-row">' +
+      '<span class="align-name">' + alignLabels[j] + '</span>' +
+      '<div class="bar-track" style="flex:1;margin:0 10px"><div class="bar-fill" style="width:' + ap + '%;background:' + alignColors[j] + '"></div></div>' +
+      '<span class="align-count">' + d.align[j] + '</span></div>';
+  }
+  document.getElementById('align-chart').innerHTML = alignHtml;
+
+  // Insights
+  var inHtml = '';
+  d.insights.forEach(function(s){ inHtml += '<div class="insight-item">' + s + '</div>'; });
+  document.getElementById('insights-list').innerHTML = inHtml;
+}
+
+// ═══════════════════════════════════════════════════════
+// PROJECT 4 — 9-Box Grid
+// ═══════════════════════════════════════════════════════
+var nbCells = [
+  // row 0 = High Potential (rendered top)
+  {row:0,col:0,name:'Hidden Gem',        label:'High Potential / Low Performance',      count:2,  bg:'#bbf7d0',fg:'#166534', profile:'Strong potential not yet translating to results. Often held back by unclear expectations, poor role fit, or early tenure. Requires active development investment and deliberate repositioning.',                                           track:'Emerging Leadership'},
+  {row:0,col:1,name:'Rising Star',       label:'High Potential / Moderate Performance', count:5,  bg:'#4ade80',fg:'#14532d', profile:'Demonstrates high capability with room to accelerate. Performing solidly but has the trajectory and drive to move into high-impact roles. A primary succession pipeline candidate.',                                               track:'Strategic Leadership'},
+  {row:0,col:2,name:'Star',              label:'High Potential / High Performance',      count:8,  bg:'#185630',fg:'#ffffff', profile:'The organization\'s highest-value talent. Delivers strong results and is positioned for expanded or senior leadership responsibility. Retention and accelerated development are the priority.',                                     track:'Strategic Leadership'},
+  // row 1 = Moderate Potential
+  {row:1,col:0,name:'Inconsistent',      label:'Moderate Potential / Low Performance',  count:4,  bg:'#fef3c7',fg:'#92400e', profile:'Has capacity to perform but is not meeting expectations consistently. Root cause analysis needed — may reflect role fit, unclear expectations, or unaddressed performance barriers.',                                              track:'Emerging Leadership'},
+  {row:1,col:1,name:'Core Contributor',  label:'Moderate Potential / Moderate Performance',count:18,bg:'#6b7280',fg:'#ffffff',profile:'The backbone of operational continuity. Performs reliably within their scope. Not on a leadership trajectory but critical to departmental stability. Investment should focus on deepening expertise.',                              track:'Front-Line Leadership'},
+  {row:1,col:2,name:'High Performer',    label:'Moderate Potential / High Performance', count:12, bg:'#2563eb',fg:'#ffffff', profile:'Excels in current role with strong, consistent output. May be approaching ceiling for upward trajectory. Highly valuable for mentoring others and serving as a domain lead.',                                                    track:'Front-Line Leadership'},
+  // row 2 = Low Potential (rendered bottom)
+  {row:2,col:0,name:'Misaligned',        label:'Low Potential / Low Performance',       count:3,  bg:'#991b1b',fg:'#ffffff', profile:'Neither performing nor demonstrating growth potential in current context. Requires immediate performance management conversation. May indicate role mismatch or engagement breakdown.',                                             track:'Professional Skills Toolkit'},
+  {row:2,col:1,name:'Specialist',        label:'Low Potential / Moderate Performance',  count:7,  bg:'#d1d5db',fg:'#374151', profile:'Competent and reliable within a defined technical scope. Limited appetite or capability for broader leadership. High value as a subject matter resource; development focus is skill depth, not breadth.',                         track:'Professional Skills Toolkit'},
+  {row:2,col:2,name:'Effective Contributor',label:'Low Potential / High Performance',   count:6,  bg:'#9ca3af',fg:'#111827', profile:'Produces strong results in a stable, well-defined role. Likely at performance ceiling relative to advancement. Recognition and retention strategies matter more than development investment.',                                    track:'Professional Skills Toolkit'}
+];
+
+function buildNBGrid() {
+  var grid = document.getElementById('nb-grid');
+  var html = '';
+  for (var r = 0; r < 3; r++) {
+    for (var c = 0; c < 3; c++) {
+      var idx = r * 3 + c;
+      var cell = nbCells[idx];
+      html += '<div class="nb-cell" id="nbc-' + idx + '" style="background:' + cell.bg + ';color:' + cell.fg + '" onclick="selectNBCell(' + idx + ')">' +
+        '<div class="nb-cell-name">' + cell.name + '</div>' +
+        '<div class="nb-cell-count">' + cell.count + '</div>' +
+        '</div>';
+    }
+  }
+  grid.innerHTML = html;
+}
+
+function selectNBCell(idx) {
+  document.querySelectorAll('.nb-cell').forEach(function(el){ el.classList.remove('selected'); });
+  document.getElementById('nbc-' + idx).classList.add('selected');
+  var c = nbCells[idx];
+  document.getElementById('nb-detail').innerHTML =
+    '<div class="nb-placement">' + c.name + '</div>' +
+    '<div class="nb-placement-sub">' + c.label + '</div>' +
+    '<div class="nb-profile">' + c.profile + '</div>' +
+    '<div class="nb-track-lbl">Recommended Development Track</div>' +
+    '<div class="nb-track-badge">' + c.track + '</div>';
+}
+
+// ═══════════════════════════════════════════════════════
+// PROJECT 5 — Leadership Development Framework
+// ═══════════════════════════════════════════════════════
+function showLDF(id, btn) {
+  document.querySelectorAll('.ldf-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.ldf-tab').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+var axiomReports = [
+  {title:'Scorecard',             type:'Monthly Summary',   desc:'Shows overall financial performance against budget targets for the current period; the primary monthly review document for department managers.'},
+  {title:'Budget Variance',       type:'Variance Analysis', desc:'Highlights where spending differs from plan by line item; use to identify categories requiring corrective action or additional budget justification.'},
+  {title:'General Ledger',        type:'Transaction Detail', desc:'Displays every financial transaction posted to department accounts; use when tracing a specific charge or reconciling an unexpected cost.'},
+  {title:'Accounts Payable',      type:'Vendor Payments',   desc:'Tracks outstanding vendor invoices and payment status; use to confirm whether a purchase has been processed or remains pending.'},
+  {title:'Materials Management',  type:'Supply Costs',      desc:'Breaks down supply and materials spending by department and cost center; use to monitor consumable costs against budget targets.'},
+  {title:'Revenue and Usage',     type:'Volume Metrics',    desc:'Compares billed services to actual volume and capacity benchmarks; use to evaluate whether service delivery is tracking to financial targets.'},
+  {title:'Job Code Report',       type:'Labor by Role',     desc:'Summarizes labor costs and hours worked by position classification; use to analyze staffing mix and identify overtime patterns by role type.'},
+  {title:'Employee ID Report',    type:'Individual Labor',  desc:'Shows hours, overtime, and labor cost by individual employee; use when investigating a specific person\'s timesheet or payroll posting.'},
+  {title:'Productivity Report',   type:'Efficiency Metric', desc:'Measures worked hours against units of service to assess staffing efficiency; the primary metric for determining whether a department is over- or under-resourced.'}
+];
+
+function buildAxiom() {
+  var grid = document.getElementById('axiom-grid');
+  var html = '';
+  axiomReports.forEach(function(r, i){
+    html += '<div class="axiom-card" id="ax-' + i + '" onclick="selectAxiom(' + i + ')">' +
+      '<div class="axiom-card-title">' + r.title + '</div>' +
+      '<div class="axiom-card-type">' + r.type + '</div>' +
+      '</div>';
+  });
+  grid.innerHTML = html;
+}
+
+function selectAxiom(idx) {
+  document.querySelectorAll('.axiom-card').forEach(function(c){ c.classList.remove('selected'); });
+  document.getElementById('ax-' + idx).classList.add('selected');
+  document.getElementById('axiom-detail').innerHTML = axiomReports[idx].desc;
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+renderP2();
+buildNBGrid();
+buildAxiom();
+
+// ═══════════════════════════════════════════════════════
+// PROJECT 1 — Acuity Dashboard (embedded)
+// ═══════════════════════════════════════════════════════
+(function() {
+var acuityHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Prep Demand Tool</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f3f4f6;min-width:1024px;font-size:14px;color:#111827}
+#app-header{position:sticky;top:0;z-index:100;height:56px;background:#185630;display:flex;align-items:center;padding:0 20px;gap:0}
+#app-title{color:white;font-weight:700;font-size:14px;white-space:nowrap;margin-right:16px;letter-spacing:.01em;flex-shrink:0}
+#nav-bar{display:flex;align-items:center;gap:2px;flex:1;overflow:hidden}
+.nav-btn{background:transparent;border:none;color:rgba(255,255,255,0.75);cursor:pointer;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:400;white-space:nowrap;font-family:inherit}
+.nav-btn:hover{background:rgba(255,255,255,0.12);color:white}
+.nav-btn.active{background:rgba(255,255,255,0.18);color:white;font-weight:600}
+#model-badge{flex-shrink:0;margin-left:12px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:.03em}
+.badge-equal{background:#4b5563;color:white}
+.badge-clinical{background:#1d4ed8;color:white}
+.badge-dynamic{background:#6d28d9;color:white}
+#main-content{max-width:1360px;margin:0 auto;padding:24px 32px 56px}
+.screen{display:none}
+.screen.active{display:block}
+.screen-heading{font-size:17px;font-weight:700;color:#111827;margin-bottom:3px}
+.screen-sub{font-size:12px;color:#6b7280;margin-bottom:18px;line-height:1.5}
+.model-note{display:inline-block;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;margin-bottom:18px;border:1px solid}
+.model-note-equal{background:#f3f4f6;border-color:#d1d5db;color:#374151}
+.model-note-clinical{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.model-note-dynamic{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6}
+.card{background:white;border:1px solid #e5e7eb;border-radius:8px;padding:18px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tier-badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.02em}
+.tier-low{background:#dcfce7;color:#166534}
+.tier-medium{background:#fef9c3;color:#854d0e}
+.tier-high{background:#fee2e2;color:#991b1b}
+.score-chip{display:inline-block;background:#f3f4f6;border:1px solid #d1d5db;border-radius:5px;padding:2px 8px;font-size:13px;font-weight:700;color:#111827}
+select{border:1px solid #d1d5db;border-radius:5px;padding:4px 6px;font-size:12px;background:white;color:#111827;cursor:pointer;outline:none;font-family:inherit}
+select:focus{border-color:#185630;box-shadow:0 0 0 2px rgba(24,86,48,.12)}
+input[type=number]{border:1px solid #d1d5db;border-radius:5px;padding:4px 6px;font-size:12px;width:60px;outline:none;font-family:inherit}
+input[type=number]:focus{border-color:#185630}
+.divider{border:none;border-top:1px solid #e5e7eb;margin:14px 0}
+.patient-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.p-card{background:white;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
+.p-card-header{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px 14px;background:#f9fafb;border-bottom:1px solid #e5e7eb}
+.p-name{font-weight:700;font-size:13px;color:#111827}
+.p-meta{font-size:11px;color:#6b7280}
+.p-diag{font-size:11px;color:#374151;flex:1;min-width:120px}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;cursor:pointer;user-select:none;background:#fafafa;border-bottom:1px solid #f0f0f0;border-top:1px solid #f0f0f0}
+.sec-hdr:hover{background:#f3f4f6}
+.sec-title{font-size:11px;font-weight:700;color:#185630;text-transform:uppercase;letter-spacing:.05em}
+.sec-body{padding:4px 14px 8px}
+.sec-body.collapsed{display:none}
+.field-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f9fafb}
+.field-row:last-child{border-bottom:none}
+.field-label{font-size:12px;color:#374151;flex:1;padding-right:8px}
+.days-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #e5e7eb;background:#fafafa;flex-wrap:wrap}
+.days-label{font-size:12px;color:#6b7280}
+.pct-card{background:white;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
+.pct-card.overloaded{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.2)}
+.pct-header{background:#185630;color:white;padding:10px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+.pct-body{padding:10px 14px}
+.pct-patient-row{padding:6px 0;border-bottom:1px solid #f3f4f6;font-size:12px}
+.pct-patient-row:last-child{border-bottom:none}
+.pct-patient-name{font-weight:600;color:#111827}
+.pct-total{padding:8px 14px;border-top:1px solid #e5e7eb;background:#f9fafb;font-size:12px;display:flex;align-items:center;justify-content:space-between}
+.load-bar-bg{background:#e5e7eb;border-radius:4px;height:7px;margin-top:6px;overflow:hidden}
+.load-bar-fill{height:100%;border-radius:4px;background:#185630}
+.overload-tag{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:4px;font-size:10px;font-weight:700;padding:2px 7px;margin-top:4px}
+.stat-card{background:white;border:1px solid #e5e7eb;border-radius:8px;padding:16px;text-align:center}
+.stat-value{font-size:28px;font-weight:800;color:#185630;line-height:1}
+.stat-label{font-size:11px;color:#6b7280;margin-top:4px;font-weight:500}
+.domain-bar-bg{background:#e5e7eb;border-radius:4px;height:10px;flex:1;overflow:hidden}
+.domain-bar-fill{height:100%;border-radius:4px}
+.domain-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.domain-name{font-size:12px;font-weight:600;color:#374151;width:150px;flex-shrink:0}
+.domain-val{font-size:12px;font-weight:700;color:#111827;width:40px;text-align:right;flex-shrink:0}
+.tier-visual{display:flex;gap:12px;margin-bottom:8px}
+.tier-box{flex:1;border-radius:7px;padding:14px;text-align:center}
+.tier-box-low{background:#f0fdf4;border:1px solid #bbf7d0}
+.tier-box-medium{background:#fefce8;border:1px solid #fef08a}
+.tier-box-high{background:#fef2f2;border:1px solid #fecaca}
+.tier-box-count{font-size:32px;font-weight:800;line-height:1}
+.tier-box-label{font-size:11px;font-weight:600;margin-top:3px}
+.rank-changed{border-left:3px solid #f59e0b;padding-left:8px;margin-left:-8px}
+table.calc-table{width:100%;border-collapse:collapse;font-size:12px}
+table.calc-table th{background:#f9fafb;padding:7px 10px;text-align:left;border:1px solid #e5e7eb;font-weight:600;color:#374151;white-space:nowrap}
+table.calc-table td{padding:6px 10px;border:1px solid #e5e7eb;color:#374151;vertical-align:middle}
+table.calc-table tr.sec-row-tr td{background:#f0fdf4;font-weight:700;color:#185630;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+table.calc-table tr.total-row td{background:#f9fafb;font-weight:700;font-size:13px;border-top:2px solid #185630}
+.num-cell{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:#185630}
+.slot-card{background:white;border:1px solid #e5e7eb;border-radius:7px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.slot-time{font-size:12px;font-weight:700;color:#185630;width:72px;flex-shrink:0}
+.slot-body{flex:1}
+.slot-name{font-weight:700;font-size:13px;color:#111827}
+.slot-diag{font-size:11px;color:#6b7280}
+.slot-meta{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.slot-card.tier-high-bg{border-left:4px solid #dc2626;background:#fff8f8}
+.slot-card.tier-medium-bg{border-left:4px solid #d97706;background:#fffdf0}
+.slot-card.tier-low-bg{border-left:4px solid #16a34a;background:#f8fff9}
+.flag-card{border-radius:6px;padding:8px 14px;margin-bottom:8px;font-size:12px;font-weight:500;display:flex;align-items:flex-start;gap:8px}
+.flag-red{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b}
+.flag-amber{background:#fef3c7;border:1px solid #fcd34d;color:#92400e}
+.flag-green{background:#dcfce7;border:1px solid #86efac;color:#166534}
+.seq-indicator{display:inline-block;padding:4px 12px;border-radius:12px;font-size:11px;font-weight:700}
+.legend-toggle{background:none;border:1px solid #d1d5db;border-radius:5px;padding:5px 12px;font-size:12px;color:#374151;cursor:pointer;font-family:inherit;margin-bottom:10px}
+.legend-body{background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:14px;margin-bottom:14px;font-size:12px}
+.legend-row{display:flex;gap:12px;padding:5px 0;border-bottom:1px solid #f0f0f0}
+.legend-row:last-child{border-bottom:none}
+.legend-input{font-weight:600;color:#111827;width:190px;flex-shrink:0}
+.legend-weight{color:#185630;font-weight:700;width:44px;flex-shrink:0;text-align:right}
+.legend-why{color:#6b7280;flex:1}
+.wb-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:4px}
+.wb-adm{background:#7c3aed}
+.wb-daily{background:#2563eb}
+.wb-fixed{background:#059669}
+.rank-badge{display:inline-block;border-radius:3px;padding:1px 5px;font-size:10px;font-weight:700;margin-left:4px}
+.rank-up{background:#dcfce7;color:#166534}
+.rank-down{background:#fee2e2;color:#991b1b}
+#init-error{display:none;margin:32px;padding:20px;background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;color:#991b1b;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="app-header">
+  <div id="app-title">Morning Prep Demand Tool</div>
+  <div id="nav-bar">
+    <button class="nav-btn active" onclick="switchScreen(1)">Patient Roster</button>
+    <button class="nav-btn" onclick="switchScreen(2)">Acuity Dashboard</button>
+    <button class="nav-btn" onclick="switchScreen(3)">Equal Weighting</button>
+    <button class="nav-btn" onclick="switchScreen(4)">Clinical Weighting</button>
+    <button class="nav-btn" onclick="switchScreen(5)">Dynamic Weighting</button>
+    <button class="nav-btn" onclick="switchScreen(6)">Transparency</button>
+    <button class="nav-btn" onclick="switchScreen(7)">Scheduling</button>
+  </div>
+  <span id="model-badge" class="badge-equal">Equal Weighting</span>
+</div>
+<div id="main-content">
+  <div id="init-error"></div>
+  <div id="screen-1" class="screen active"></div>
+  <div id="screen-2" class="screen"></div>
+  <div id="screen-3" class="screen"></div>
+  <div id="screen-4" class="screen"></div>
+  <div id="screen-5" class="screen"></div>
+  <div id="screen-6" class="screen"></div>
+  <div id="screen-7" class="screen"></div>
+</div>
+<script>
+(function() {
+'use strict';
+
+// ============================================================
+// 18 INPUT DEFINITIONS
+// ============================================================
+var INPUTS = [
+  {key:'bmat',label:'BMAT Mobility Level',section:'mobility',source:'Bedside Mobility Assessment Tool',cadence:'Admission',clinicalWeight:2.0,dynamicType:'admission',rationale:'Primary driver of total physical assistance required; low mobility demands maximum PCT effort.',options:[{v:'L1',label:'Level 1 — Total Dependence',score:4,desc:'Fully dependent for all mobility'},{v:'L2',label:'Level 2 — High Assist',score:3,desc:'Substantial hands-on help'},{v:'L3',label:'Level 3 — Moderate Assist',score:2,desc:'Moderate physical assistance'},{v:'L4',label:'Level 4 — Low/Independent',score:1,desc:'Minimal or no mobility assistance'}]},
+  {key:'transfer',label:'Transfer Type',section:'mobility',source:'Functional Ability',cadence:'Q12H',clinicalWeight:1.5,dynamicType:'daily',rationale:'Mechanical lifts require two-person assist and significantly more time per transfer.',options:[{v:'sling',label:'Full Body Sling Lift',score:3,desc:'Requires Hoyer lift and 2-person assist'},{v:'sts',label:'Sit to Stand Lift',score:2,desc:'Requires sit-to-stand device'},{v:'other',label:'Stand Pivot / Sliding Board / Other',score:1,desc:'Partial weight-bearing transfer'}]},
+  {key:'incontinence',label:'Incontinence Status',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:2.0,dynamicType:'daily',rationale:'Highest single time driver in morning prep — skin integrity and dignity care required before therapy.',options:[{v:'continent',label:'Continent',score:0,desc:'No incontinence care needed'},{v:'occasional',label:'Stress / Occasional',score:1,desc:'Occasional care episodes'},{v:'daily',label:'Daily incontinent',score:2,desc:'Routine incontinence care every prep'},{v:'always',label:'Always incontinent / Catheter',score:3,desc:'Full incontinence or catheter care'}]},
+  {key:'lower_dress',label:'Lower Body Dressing',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:1.5,dynamicType:'daily',rationale:'Lower dressing is physically demanding and time-intensive given mobility limitations.',options:[{v:'indep',label:'Independent / Setup',score:1,desc:'Minimal PCT time'},{v:'partial',label:'Supervision / Partial assist',score:2,desc:'Active PCT participation'},{v:'maximal',label:'Maximal / Dependent / Refused',score:3,desc:'Full dressing by PCT required'}]},
+  {key:'upper_dress',label:'Upper Body Dressing',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:1.25,dynamicType:'daily',rationale:'Upper dressing adds meaningful prep time, especially with hemiplegia or arm weakness.',options:[{v:'indep',label:'Independent / Setup',score:1,desc:'Minimal PCT time'},{v:'partial',label:'Supervision / Partial assist',score:2,desc:'Active PCT participation'},{v:'maximal',label:'Maximal / Dependent / Refused',score:3,desc:'Full dressing by PCT required'}]},
+  {key:'toileting',label:'Toileting Hygiene',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:1.5,dynamicType:'daily',rationale:'Toileting hygiene demand scales sharply with dependence and directly gates transport readiness.',options:[{v:'indep',label:'Independent / Setup',score:1,desc:'Minimal PCT time'},{v:'partial',label:'Supervision / Partial assist',score:2,desc:'Active PCT involvement'},{v:'maximal',label:'Maximal / Dependent / Refused',score:3,desc:'Full hygiene care by PCT'}]},
+  {key:'tolerance',label:'Activity Tolerance',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:1.25,dynamicType:'daily',rationale:'Poor tolerance requires rest breaks and extends prep time unpredictably.',options:[{v:'good',label:'Good',score:1,desc:'Sustains prep without difficulty'},{v:'fair',label:'Fair',score:2,desc:'Occasional rest breaks needed'},{v:'poor',label:'Poor',score:3,desc:'Frequent breaks — extended prep time'}]},
+  {key:'precautions',label:'Activity Precautions',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:1.0,dynamicType:'daily',rationale:'Each precaution adds protocol steps and verification checks that slow the prep workflow.',options:[{v:'none',label:'None',score:0,desc:'No special precautions'},{v:'one',label:'One precaution',score:1,desc:'One protocol modifier applied'},{v:'two',label:'Two or more precautions',score:2,desc:'Multiple protocol modifiers'}]},
+  {key:'oxygen',label:'Oxygen Delivery',section:'medical',source:'Physical Evaluation',cadence:'QShift',clinicalWeight:1.5,dynamicType:'daily',rationale:'Oxygen-dependent patients require equipment management; trach patients require airway management during transport.',options:[{v:'room',label:'Room Air',score:0,desc:'No oxygen equipment'},{v:'supplemental',label:'Supplemental Oxygen',score:1,desc:'O2 tank setup and management'},{v:'trach',label:'Trach Mask / Mechanical Ventilator',score:3,desc:'Complex airway management required'}]},
+  {key:'fall_risk',label:'Marianjoy High Risk for Fall',section:'medical',source:'Fall Risk and Safety Documentation',cadence:'QShift',clinicalWeight:1.0,dynamicType:'daily',rationale:'High fall risk requires continuous close supervision during all prep mobility activities.',options:[{v:'no',label:'Not at risk',score:0,desc:'Standard precautions'},{v:'yes',label:'High risk',score:2,desc:'Enhanced fall precautions throughout prep'}]},
+  {key:'gabs',label:'GABS Total Score',section:'behavioral',source:'GABS Assessment',cadence:'As triggered',clinicalWeight:1.75,dynamicType:'fixed',rationale:'Behavioral agitation is the strongest PCT safety and time driver — deserves full clinical weight at any LOS.',options:[{v:'none',label:'Not triggered (default)',score:1,desc:'No behavioral assessment triggered'},{v:'low',label:'0–5 — Mild',score:1,desc:'Minimal behavioral impact'},{v:'mid',label:'6–13 — Moderate',score:2,desc:'Moderate agitation impacts prep'},{v:'high',label:'14+ — Severe',score:3,desc:'Significant behavioral complexity'}]},
+  {key:'resistant',label:'Resistant to Care',section:'behavioral',source:'Physical Evaluation — Patient Behavior',cadence:'QShift',clinicalWeight:1.75,dynamicType:'daily',rationale:'Active resistance requires additional staff presence, time, and de-escalation during prep.',options:[{v:'no',label:'Not checked',score:0,desc:'Cooperative with care'},{v:'yes',label:'Checked — Resistant',score:2,desc:'Active resistance documented'}]},
+  {key:'uncooperative',label:'Uncooperative',section:'behavioral',source:'Physical Evaluation — Patient Behavior',cadence:'QShift',clinicalWeight:1.0,dynamicType:'daily',rationale:'Uncooperative behavior slows prep pace and requires repeated redirection.',options:[{v:'no',label:'Not checked',score:0,desc:'Generally cooperative'},{v:'yes',label:'Checked — Uncooperative',score:1,desc:'Uncooperative behavior documented'}]},
+  {key:'confused',label:'Confused',section:'behavioral',source:'Physical Evaluation — Patient Behavior',cadence:'QShift',clinicalWeight:1.0,dynamicType:'daily',rationale:'Confusion requires repeated verbal cuing and instruction during every prep step.',options:[{v:'no',label:'Not checked',score:0,desc:'Alert and oriented'},{v:'yes',label:'Checked — Confused',score:1,desc:'Confusion documented'}]},
+  {key:'telesitter',label:'Telesitter in Use',section:'behavioral',source:'Fall Risk and Safety Documentation',cadence:'Real-time',clinicalWeight:2.0,dynamicType:'fixed',rationale:'Telesitter signals highest current safety risk — PCT must maintain continuous proximity throughout prep.',options:[{v:'no',label:'No',score:0,desc:'No telesitter monitoring'},{v:'yes',label:'Yes — Telesitter active',score:3,desc:'Maximum safety monitoring required'}]},
+  {key:'apathy',label:'Apathy and Engagement Score',section:'behavioral',source:'Apathy and Engagement Scale',cadence:'Admission',clinicalWeight:1.25,dynamicType:'admission',rationale:'Low baseline engagement requires constant motivation and prompting from PCT throughout prep.',options:[{v:'high_eng',label:'20–25 — High Engagement',score:0,desc:'Self-motivated, minimal prompting'},{v:'mod_eng',label:'12–19 — Moderate Engagement',score:1,desc:'Some prompting needed'},{v:'low_eng',label:'5–11 — Low Engagement',score:2,desc:'Significant prompting required'},{v:'min_eng',label:'0–4 — Minimal Engagement',score:3,desc:'Apathetic, maximum prompting'}]},
+  {key:'feeding',label:'Feeding / Feeder Status',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:1.25,dynamicType:'daily',rationale:'Dependent feeding and tube feeding add significant prep time and tasks before therapy departure.',options:[{v:'indep',label:'Independent / Setup',score:0,desc:'Minimal PCT involvement'},{v:'supervision',label:'Intermittent / Close supervision',score:1,desc:'Active monitoring during meals'},{v:'dependent',label:'Dependent feed',score:2,desc:'PCT must directly feed patient'},{v:'tube',label:'Tube fed',score:3,desc:'Tube feeding management required'}]},
+  {key:'med_crush',label:'Medication Crushing Required',section:'adl',source:'Functional Ability',cadence:'Q12H',clinicalWeight:0.5,dynamicType:'daily',rationale:'Crushing adds a small but consistent prep task — weighted lower as it rarely becomes rate-limiting.',options:[{v:'no',label:'No',score:0,desc:'Standard medication administration'},{v:'yes',label:'Yes — crushing required',score:1,desc:'Medications must be crushed and mixed'}]}
+];
+
+var SECTIONS = [
+  {key:'mobility',label:'Physical Mobility'},
+  {key:'adl',label:'ADL Demand'},
+  {key:'medical',label:'Medical Complexity'},
+  {key:'behavioral',label:'Behavioral Demand'}
+];
+
+var SLOT_TIMES = ['8:00 AM','8:30 AM','9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM'];
+var S7_SLOTS = ['7:00 AM','7:30 AM','8:00 AM','8:30 AM','9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM'];
+var S7_LABELS = ['7:00','7:30','8:00','8:30','9:00','9:30','10:00','10:30','11:00','11:30','12:00'];
+
+// ============================================================
+// PATIENT DATA
+// ============================================================
+var PATIENTS_INIT = [
+  {id:0,name:'Alex Morgan',age:67,diagnosis:'Ischemic Stroke Right Hemiplegia',days:4,bmat:'L1',transfer:'sling',incontinence:'daily',lower_dress:'maximal',upper_dress:'maximal',toileting:'maximal',tolerance:'fair',precautions:'one',oxygen:'room',fall_risk:'yes',gabs:'mid',resistant:'no',uncooperative:'no',confused:'no',telesitter:'no',apathy:'mod_eng',feeding:'indep',med_crush:'no',daysUntilDischarge:18},
+  {id:1,name:'Jordan Ellis',age:34,diagnosis:'Traumatic Brain Injury',days:7,bmat:'L2',transfer:'sts',incontinence:'occasional',lower_dress:'partial',upper_dress:'partial',toileting:'partial',tolerance:'fair',precautions:'one',oxygen:'room',fall_risk:'yes',gabs:'high',resistant:'yes',uncooperative:'yes',confused:'yes',telesitter:'yes',apathy:'low_eng',feeding:'indep',med_crush:'no',daysUntilDischarge:21},
+  {id:2,name:'Frances Dalton',age:78,diagnosis:'Hip Fracture Post-Surgical',days:2,bmat:'L3',transfer:'other',incontinence:'continent',lower_dress:'partial',upper_dress:'indep',toileting:'indep',tolerance:'fair',precautions:'two',oxygen:'room',fall_risk:'no',gabs:'none',resistant:'no',uncooperative:'no',confused:'no',telesitter:'no',apathy:'high_eng',feeding:'indep',med_crush:'no',daysUntilDischarge:5},
+  {id:3,name:'Carlos Rivera',age:55,diagnosis:'Spinal Cord Injury C5-C6',days:1,bmat:'L1',transfer:'sling',incontinence:'always',lower_dress:'maximal',upper_dress:'maximal',toileting:'maximal',tolerance:'fair',precautions:'two',oxygen:'supplemental',fall_risk:'yes',gabs:'none',resistant:'no',uncooperative:'no',confused:'no',telesitter:'no',apathy:'mod_eng',feeding:'indep',med_crush:'no',daysUntilDischarge:45},
+  {id:4,name:'Barbara Chen',age:71,diagnosis:'COPD Pulmonary Rehab',days:5,bmat:'L3',transfer:'other',incontinence:'continent',lower_dress:'partial',upper_dress:'partial',toileting:'indep',tolerance:'poor',precautions:'one',oxygen:'supplemental',fall_risk:'no',gabs:'none',resistant:'no',uncooperative:'no',confused:'no',telesitter:'no',apathy:'mod_eng',feeding:'indep',med_crush:'yes',daysUntilDischarge:12},
+  {id:5,name:'David Park',age:48,diagnosis:'Guillain-Barre Syndrome',days:3,bmat:'L1',transfer:'sling',incontinence:'always',lower_dress:'maximal',upper_dress:'maximal',toileting:'maximal',tolerance:'poor',precautions:'two',oxygen:'trach',fall_risk:'yes',gabs:'none',resistant:'no',uncooperative:'no',confused:'no',telesitter:'no',apathy:'high_eng',feeding:'tube',med_crush:'no',daysUntilDischarge:30},
+  {id:6,name:'Sarah Mitchell',age:63,diagnosis:'Right Hemisphere Stroke with Neglect',days:9,bmat:'L2',transfer:'other',incontinence:'occasional',lower_dress:'partial',upper_dress:'partial',toileting:'partial',tolerance:'fair',precautions:'one',oxygen:'room',fall_risk:'yes',gabs:'mid',resistant:'yes',uncooperative:'no',confused:'yes',telesitter:'no',apathy:'mod_eng',feeding:'indep',med_crush:'no',daysUntilDischarge:14},
+  {id:7,name:'George Turner',age:82,diagnosis:'Lumbar Fusion Post-Surgical',days:12,bmat:'L4',transfer:'other',incontinence:'continent',lower_dress:'indep',upper_dress:'indep',toileting:'indep',tolerance:'good',precautions:'one',oxygen:'room',fall_risk:'no',gabs:'none',resistant:'no',uncooperative:'no',confused:'no',telesitter:'no',apathy:'high_eng',feeding:'indep',med_crush:'no',daysUntilDischarge:3}
+];
+
+// ============================================================
+// STATE
+// ============================================================
+var state = {
+  patients: JSON.parse(JSON.stringify(PATIENTS_INIT)),
+  pctCount: 4,
+  lastModel: 'equal',
+  currentScreen: 1,
+  scheduleSlots: [3,5,0,1,2,4,6,7],
+  collapsed: {},
+  legendOpen4: false,
+  legendOpen5: false,
+  calcPatient: 0,
+  s7: {
+    model: 'equal',
+    showWarnings: true,
+    showFloorLoad: true,
+    times: {0:'9:00 AM',1:'9:30 AM',2:'10:00 AM',3:'8:00 AM',4:'10:30 AM',5:'8:30 AM',6:'11:00 AM',7:'11:30 AM'},
+    prefs: {0:'none',1:'none',2:'none',3:'none',4:'none',5:'none',6:'none',7:'none'}
+  }
+};
+
+(function initCollapsed() {
+  var pi, si;
+  for (pi = 0; pi < state.patients.length; pi++) {
+    var pid = state.patients[pi].id;
+    state.collapsed[pid] = {};
+    for (si = 0; si < SECTIONS.length; si++) {
+      state.collapsed[pid][SECTIONS[si].key] = false;
+    }
+  }
+})();
+
+// ============================================================
+// SCORING
+// ============================================================
+function getRawScore(inputDef, val) {
+  var i;
+  for (i = 0; i < inputDef.options.length; i++) {
+    if (inputDef.options[i].v === val) return inputDef.options[i].score;
+  }
+  return 0;
+}
+
+function getOptionDesc(inputDef, val) {
+  var i;
+  for (i = 0; i < inputDef.options.length; i++) {
+    if (inputDef.options[i].v === val) return inputDef.options[i].desc;
+  }
+  return '';
+}
+
+function getEffectiveWeight(inputDef, days) {
+  var d = days < 1 ? 1 : (days > 30 ? 30 : days);
+  var cw = inputDef.clinicalWeight;
+  if (inputDef.dynamicType === 'admission') return cw * (1.5 - 0.5 * d / 30);
+  if (inputDef.dynamicType === 'fixed') return cw;
+  return cw * (1.0 + 0.25 * d / 30);
+}
+
+function getScore(patient, model) {
+  var total = 0, i, raw, w;
+  for (i = 0; i < INPUTS.length; i++) {
+    raw = getRawScore(INPUTS[i], patient[INPUTS[i].key]);
+    if (model === 'equal') w = 1.0;
+    else if (model === 'clinical') w = INPUTS[i].clinicalWeight;
+    else w = getEffectiveWeight(INPUTS[i], patient.days);
+    total += raw * w;
+  }
+  return Math.round(total * 10) / 10;
+}
+
+function getTiers(patients, model) {
+  var i, arr = [];
+  for (i = 0; i < patients.length; i++) {
+    arr.push({id: patients[i].id, score: getScore(patients[i], model)});
+  }
+  arr.sort(function(a, b) { return a.score - b.score; });
+  var n = arr.length;
+  var lowEnd = Math.floor(n / 3);
+  var highStart = n - Math.floor(n / 3);
+  var tiers = {}, j;
+  for (j = 0; j < arr.length; j++) {
+    if (j < lowEnd) tiers[arr[j].id] = 'low';
+    else if (j >= highStart) tiers[arr[j].id] = 'high';
+    else tiers[arr[j].id] = 'medium';
+  }
+  return tiers;
+}
+
+function assignPCTs(patients, model, count) {
+  var i, k, m;
+  var sorted = [];
+  for (i = 0; i < patients.length; i++) {
+    sorted.push({p: patients[i], score: getScore(patients[i], model)});
+  }
+  sorted.sort(function(a, b) { return b.score - a.score; });
+  var pcts = [];
+  for (k = 0; k < count; k++) pcts.push({num: k + 1, patients: [], total: 0});
+  for (i = 0; i < sorted.length; i++) {
+    var minIdx = 0;
+    for (m = 1; m < count; m++) {
+      if (pcts[m].total < pcts[minIdx].total) minIdx = m;
+    }
+    pcts[minIdx].patients.push(sorted[i].p);
+    pcts[minIdx].total += sorted[i].score;
+  }
+  return pcts;
+}
+
+function getRanks(patients, model) {
+  var i;
+  var arr = [];
+  for (i = 0; i < patients.length; i++) arr.push({id: patients[i].id, score: getScore(patients[i], model)});
+  arr.sort(function(a, b) { return b.score - a.score; });
+  var ranks = {};
+  for (i = 0; i < arr.length; i++) ranks[arr[i].id] = i + 1;
+  return ranks;
+}
+
+// ============================================================
+// HTML HELPERS
+// ============================================================
+function tierBadge(tier) {
+  if (tier === 'high') return '<span class="tier-badge tier-high">High</span>';
+  if (tier === 'medium') return '<span class="tier-badge tier-medium">Medium</span>';
+  return '<span class="tier-badge tier-low">Low</span>';
+}
+
+function fmtScore(v) {
+  return '<span class="score-chip">' + v + '</span>';
+}
+
+function modelName(m) {
+  if (m === 'clinical') return 'Clinical Weighting';
+  if (m === 'dynamic') return 'Dynamic Weighting';
+  return 'Equal Weighting';
+}
+
+function r1(v) { return Math.round(v * 10) / 10; }
+function r2(v) { return Math.round(v * 100) / 100; }
+
+// ============================================================
+// SCREEN 1: Patient Roster
+// ============================================================
+function renderScreen1() {
+  var model = state.lastModel;
+  var tiers = getTiers(state.patients, model);
+  var html = '<div class="screen-heading">Patient Roster &amp; Scoring</div>';
+  html += '<div class="screen-sub">All 8 patients | Active model: <strong>' + modelName(model) + '</strong> | Edit any field to update scores in real time.</div>';
+  html += '<div class="patient-grid">';
+  var pi;
+  for (pi = 0; pi < state.patients.length; pi++) {
+    html += buildPatientCard(state.patients[pi], tiers);
+  }
+  html += '</div>';
+  document.getElementById('screen-1').innerHTML = html;
+  // Attach handlers after render
+  var qi, ii, si;
+  for (qi = 0; qi < state.patients.length; qi++) {
+    (function(pat) {
+      var dEl = document.getElementById('days-' + pat.id);
+      if (dEl) {
+        dEl.onchange = function() {
+          var v = parseInt(this.value, 10);
+          if (isNaN(v) || v < 1) v = 1;
+          updateField(pat.id, 'days', v);
+        };
+      }
+      var ii2;
+      for (ii2 = 0; ii2 < INPUTS.length; ii2++) {
+        (function(inp) {
+          var el = document.getElementById('inp-' + pat.id + '-' + inp.key);
+          if (el) {
+            el.onchange = function() { updateField(pat.id, inp.key, this.value); };
+          }
+        })(INPUTS[ii2]);
+      }
+      var si2;
+      for (si2 = 0; si2 < SECTIONS.length; si2++) {
+        (function(sec) {
+          var hdr = document.getElementById('sechdr-' + pat.id + '-' + sec.key);
+          if (hdr) {
+            hdr.onclick = function() {
+              state.collapsed[pat.id][sec.key] = !state.collapsed[pat.id][sec.key];
+              var body = document.getElementById('secbody-' + pat.id + '-' + sec.key);
+              if (body) body.className = state.collapsed[pat.id][sec.key] ? 'sec-body collapsed' : 'sec-body';
+              var chev = document.getElementById('chev-' + pat.id + '-' + sec.key);
+              if (chev) chev.innerHTML = state.collapsed[pat.id][sec.key] ? '&#9658;' : '&#9660;';
+            };
+          }
+        })(SECTIONS[si2]);
+      }
+    })(state.patients[qi]);
+  }
+}
+
+function buildPatientCard(p, tiers) {
+  var score = getScore(p, state.lastModel);
+  var tier = tiers[p.id];
+  var html = '<div class="p-card">';
+  html += '<div class="p-card-header">';
+  html += '<span class="p-name">' + p.name + '</span>';
+  html += '<span class="p-meta">Age ' + p.age + '</span>';
+  html += '<span class="p-diag">' + p.diagnosis + '</span>';
+  html += fmtScore(score) + ' ' + tierBadge(tier);
+  html += '</div>';
+  var si, ii, sec, inp, opt, oi, collapsed;
+  for (si = 0; si < SECTIONS.length; si++) {
+    sec = SECTIONS[si];
+    collapsed = state.collapsed[p.id][sec.key];
+    html += '<div>';
+    html += '<div class="sec-hdr" id="sechdr-' + p.id + '-' + sec.key + '">';
+    html += '<span class="sec-title">' + sec.label + '</span>';
+    html += '<span id="chev-' + p.id + '-' + sec.key + '">' + (collapsed ? '&#9658;' : '&#9660;') + '</span>';
+    html += '</div>';
+    html += '<div class="' + (collapsed ? 'sec-body collapsed' : 'sec-body') + '" id="secbody-' + p.id + '-' + sec.key + '">';
+    for (ii = 0; ii < INPUTS.length; ii++) {
+      inp = INPUTS[ii];
+      if (inp.section !== sec.key) continue;
+      html += '<div class="field-row"><span class="field-label">' + inp.label + '</span>';
+      html += '<select id="inp-' + p.id + '-' + inp.key + '">';
+      for (oi = 0; oi < inp.options.length; oi++) {
+        opt = inp.options[oi];
+        html += '<option value="' + opt.v + '"' + (p[inp.key] === opt.v ? ' selected' : '') + '>' + opt.label + '</option>';
+      }
+      html += '</select></div>';
+    }
+    html += '</div></div>';
+  }
+  html += '<div class="days-row"><span class="days-label">Days since admission:</span>';
+  html += '<input type="number" id="days-' + p.id + '" value="' + p.days + '" min="1" max="365"></div>';
+  html += '</div>';
+  return html;
+}
+
+// ============================================================
+// SCREEN 2: Acuity Dashboard
+// ============================================================
+function renderScreen2() {
+  var model = state.lastModel;
+  var tiers = getTiers(state.patients, model);
+  var i, pi, ii, si;
+  var scores = [], totalScore = 0;
+  for (i = 0; i < state.patients.length; i++) {
+    var s = getScore(state.patients[i], model);
+    scores.push(s);
+    totalScore += s;
+  }
+  var avgScore = r1(totalScore / state.patients.length);
+  var highCount = 0, midCount = 0, lowCount = 0;
+  for (var tid in tiers) {
+    if (tiers[tid] === 'high') highCount++;
+    else if (tiers[tid] === 'medium') midCount++;
+    else lowCount++;
+  }
+
+  // Domain contributions
+  var domainTotals = {};
+  for (si = 0; si < SECTIONS.length; si++) domainTotals[SECTIONS[si].key] = 0;
+  for (pi = 0; pi < state.patients.length; pi++) {
+    var pat = state.patients[pi];
+    for (ii = 0; ii < INPUTS.length; ii++) {
+      var inp = INPUTS[ii];
+      var raw = getRawScore(inp, pat[inp.key]);
+      var w = model === 'equal' ? 1.0 : (model === 'clinical' ? inp.clinicalWeight : getEffectiveWeight(inp, pat.days));
+      domainTotals[inp.section] += raw * w;
+    }
+  }
+  var maxDomain = 0, dk;
+  var domainAvg = {};
+  for (dk in domainTotals) {
+    domainAvg[dk] = r1(domainTotals[dk] / state.patients.length);
+    if (domainAvg[dk] > maxDomain) maxDomain = domainAvg[dk];
+  }
+
+  // PCT load preview
+  var pcts = assignPCTs(state.patients, model, state.pctCount);
+  var maxLoad = 0, minLoad = 99999, ki;
+  for (ki = 0; ki < pcts.length; ki++) {
+    if (pcts[ki].total > maxLoad) maxLoad = pcts[ki].total;
+    if (pcts[ki].total < minLoad) minLoad = pcts[ki].total;
+  }
+  var imbalanced = maxLoad > 0 && (maxLoad - minLoad) / maxLoad > 0.15;
+
+  var html = '<div class="screen-heading">Acuity Dashboard</div>';
+  html += '<div class="screen-sub">Floor-wide demand overview | Active model: <strong>' + modelName(model) + '</strong></div>';
+
+  // Tier distribution
+  html += '<div class="card" style="margin-bottom:16px">';
+  html += '<div style="font-weight:700;font-size:13px;color:#111827;margin-bottom:12px">Tier Distribution</div>';
+  html += '<div class="tier-visual">';
+  html += '<div class="tier-box tier-box-low"><div class="tier-box-count" style="color:#166534">' + lowCount + '</div><div class="tier-box-label" style="color:#166534">Low Demand</div></div>';
+  html += '<div class="tier-box tier-box-medium"><div class="tier-box-count" style="color:#854d0e">' + midCount + '</div><div class="tier-box-label" style="color:#854d0e">Medium Demand</div></div>';
+  html += '<div class="tier-box tier-box-high"><div class="tier-box-count" style="color:#991b1b">' + highCount + '</div><div class="tier-box-label" style="color:#991b1b">High Demand</div></div>';
+  html += '</div>';
+  html += '<div style="font-size:11px;color:#9ca3af;margin-top:8px">Tiers assigned by relative percentile within current census.</div>';
+  html += '</div>';
+
+  // Stats
+  html += '<div class="four-col" style="margin-bottom:16px">';
+  html += '<div class="stat-card"><div class="stat-value">' + state.patients.length + '</div><div class="stat-label">Total Patients</div></div>';
+  html += '<div class="stat-card"><div class="stat-value">' + avgScore + '</div><div class="stat-label">Avg Demand Score</div></div>';
+  html += '<div class="stat-card"><div class="stat-value" style="color:#991b1b">' + highCount + '</div><div class="stat-label">High-Demand Patients</div></div>';
+  html += '<div class="stat-card"><div class="stat-value">' + r1(totalScore) + '</div><div class="stat-label">Total Demand Load</div></div>';
+  html += '</div>';
+
+  // Two-col: domain + PCT
+  html += '<div class="two-col">';
+
+  // Domain breakdown
+  html += '<div class="card">';
+  html += '<div style="font-weight:700;font-size:13px;color:#111827;margin-bottom:12px">Domain Breakdown <span style="font-weight:400;color:#6b7280;font-size:11px">(avg per patient)</span></div>';
+  var domColors = {mobility:'#185630',adl:'#2563eb',medical:'#dc2626',behavioral:'#7c3aed'};
+  for (si = 0; si < SECTIONS.length; si++) {
+    var sec = SECTIONS[si];
+    var barPct = maxDomain > 0 ? Math.round(domainAvg[sec.key] / maxDomain * 100) : 0;
+    html += '<div class="domain-row">';
+    html += '<span class="domain-name">' + sec.label + '</span>';
+    html += '<div class="domain-bar-bg"><div class="domain-bar-fill" style="width:' + barPct + '%;background:' + (domColors[sec.key] || '#185630') + '"></div></div>';
+    html += '<span class="domain-val">' + domainAvg[sec.key] + '</span>';
+    html += '</div>';
+  }
+  html += '</div>';
+
+  // PCT load preview
+  html += '<div class="card">';
+  html += '<div style="font-weight:700;font-size:13px;color:#111827;margin-bottom:4px">Projected PCT Load Balance</div>';
+  html += '<div style="font-size:11px;color:#6b7280;margin-bottom:10px">' + state.pctCount + ' PCTs &mdash; ' + modelName(model) + '</div>';
+  if (imbalanced) {
+    html += '<div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:5px;padding:6px 12px;font-size:11px;font-weight:600;color:#92400e;margin-bottom:10px">&#9888; Load imbalance detected</div>';
+  }
+  for (ki = 0; ki < pcts.length; ki++) {
+    var pctItem = pcts[ki];
+    var bp = maxLoad > 0 ? Math.round(pctItem.total / maxLoad * 100) : 0;
+    var over = (pctItem.total === maxLoad && imbalanced);
+    html += '<div style="margin-bottom:9px">';
+    html += '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">';
+    html += '<span style="font-weight:600;color:' + (over ? '#92400e' : '#374151') + '">PCT ' + pctItem.num + '</span>';
+    html += '<span style="font-weight:700;color:#185630">' + r1(pctItem.total) + '</span></div>';
+    html += '<div class="load-bar-bg"><div class="load-bar-fill" style="width:' + bp + '%;background:' + (over ? '#f59e0b' : '#185630') + '"></div></div>';
+    html += '</div>';
+  }
+  html += '</div>';
+  html += '</div>';
+
+  document.getElementById('screen-2').innerHTML = html;
+}
+
+// ============================================================
+// SCREENS 3/4/5: PCT Assignment
+// ============================================================
+function renderPCTScreen(n) {
+  var model = n === 3 ? 'equal' : (n === 4 ? 'clinical' : 'dynamic');
+  var tiers = getTiers(state.patients, model);
+  var pcts = assignPCTs(state.patients, model, state.pctCount);
+  var ki, maxLoad = 0, minLoad = 99999;
+  for (ki = 0; ki < pcts.length; ki++) {
+    if (pcts[ki].total > maxLoad) maxLoad = pcts[ki].total;
+    if (pcts[ki].total < minLoad) minLoad = pcts[ki].total;
+  }
+  var imbalanced = maxLoad > 0 && (maxLoad - minLoad) / maxLoad > 0.15;
+
+  var headings = {3:'PCT Assignment — Equal Weighting',4:'PCT Assignment — Clinical Weighting',5:'PCT Assignment — Dynamic Weighting'};
+  var noteClasses = {3:'model-note-equal',4:'model-note-clinical',5:'model-note-dynamic'};
+  var notes = {
+    3:'Equal Weighting — all inputs contribute equally regardless of clinical significance. Use as baseline comparison.',
+    4:'Clinical Weighting — inputs weighted by direct impact on PCT morning prep time and effort.',
+    5:'Dynamic Weighting — admission data weighted higher early in stay; daily observed data weighted higher as stay progresses.'
+  };
+
+  var html = '<div class="screen-heading">' + headings[n] + '</div>';
+  html += '<div class="' + noteClasses[n] + ' model-note">' + notes[n] + '</div>';
+
+  // PCT count buttons
+  html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">';
+  html += '<span style="font-size:12px;font-weight:600;color:#374151">Number of PCTs:</span>';
+  html += '<div style="display:flex;gap:4px">';
+  var ni;
+  for (ni = 1; ni <= 6; ni++) {
+    var active = state.pctCount === ni;
+    html += '<button onclick="setPCT(' + ni + ')" style="padding:4px 12px;border-radius:5px;border:1px solid ' + (active ? '#185630' : '#d1d5db') + ';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;background:' + (active ? '#185630' : 'white') + ';color:' + (active ? 'white' : '#374151') + '">' + ni + '</button>';
+  }
+  html += '</div>';
+  if (imbalanced) html += '<span style="background:#fef3c7;border:1px solid #fcd34d;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:600;color:#92400e">&#9888; Load imbalance — review below</span>';
+  html += '</div>';
+
+  // Legend for screen 4
+  if (n === 4) {
+    html += '<button class="legend-toggle" onclick="toggleLegend4()">' + (state.legendOpen4 ? '&#9660; Hide' : '&#9658; Show') + ' Clinical Weight Legend</button>';
+    if (state.legendOpen4) {
+      html += '<div class="legend-body">';
+      html += '<div style="font-size:11px;font-weight:700;color:#374151;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em">All 18 Inputs — Clinical Weights &amp; Rationale</div>';
+      var li;
+      for (li = 0; li < INPUTS.length; li++) {
+        html += '<div class="legend-row"><span class="legend-input">' + INPUTS[li].label + '</span>';
+        html += '<span class="legend-weight">' + INPUTS[li].clinicalWeight + 'x</span>';
+        html += '<span class="legend-why">' + INPUTS[li].rationale + '</span></div>';
+      }
+      html += '</div>';
+    }
+  }
+
+  // Legend for screen 5
+  if (n === 5) {
+    html += '<button class="legend-toggle" onclick="toggleLegend5()">' + (state.legendOpen5 ? '&#9660; Hide' : '&#9658; Show') + ' Dynamic Weight Legend</button>';
+    if (state.legendOpen5) {
+      html += '<div class="legend-body">';
+      html += '<div style="font-size:12px;color:#374151;line-height:1.8">';
+      html += '<strong>Admission-only inputs</strong> (BMAT, Apathy): effective weight = clinical weight &times; (1.5 &minus; 0.5 &times; days/30). Starts at 1.5&times; on Day 1, declines to 1.0&times; by Day 30.<br>';
+      html += '<strong>Daily observed inputs</strong>: effective weight = clinical weight &times; (1.0 + 0.25 &times; days/30). Starts at 1.0&times; on Day 1, increases to 1.25&times; by Day 30.<br>';
+      html += '<strong>GABS &amp; Telesitter</strong>: always use clinical weight — these reflect current real-time status.';
+      html += '</div>';
+      html += '<div style="display:flex;gap:16px;margin-top:10px;font-size:11px">';
+      html += '<span><span style="display:inline-block;width:14px;height:10px;background:#7c3aed;border-radius:2px;vertical-align:middle;margin-right:4px"></span>Admission-driven</span>';
+      html += '<span><span style="display:inline-block;width:14px;height:10px;background:#2563eb;border-radius:2px;vertical-align:middle;margin-right:4px"></span>Daily-observed</span>';
+      html += '<span><span style="display:inline-block;width:14px;height:10px;background:#059669;border-radius:2px;vertical-align:middle;margin-right:4px"></span>Fixed (current state)</span>';
+      html += '</div></div>';
+    }
+  }
+
+  // Rank comparison for screen 4
+  var equalRanks = null, clinRanks = null;
+  if (n === 4) {
+    equalRanks = getRanks(state.patients, 'equal');
+    clinRanks = getRanks(state.patients, 'clinical');
+  }
+
+  // PCT grid
+  var colCount = state.pctCount <= 4 ? state.pctCount : (state.pctCount <= 6 ? Math.ceil(state.pctCount / 2) : 4);
+  // Always show all PCTs in a sensible grid
+  var gridCols = state.pctCount >= 5 ? 3 : state.pctCount;
+  html += '<div style="display:grid;grid-template-columns:repeat(' + gridCols + ',1fr);gap:14px">';
+
+  for (ki = 0; ki < pcts.length; ki++) {
+    var pctItem = pcts[ki];
+    var bp = maxLoad > 0 ? Math.round(pctItem.total / maxLoad * 100) : 0;
+    var over = pctItem.total === maxLoad && imbalanced;
+    html += '<div class="pct-card' + (over ? ' overloaded' : '') + '">';
+    html += '<div class="pct-header">PCT ' + pctItem.num;
+    if (over) html += ' <span style="font-size:10px;font-weight:400;opacity:.8">HIGH LOAD</span>';
+    html += '</div>';
+    html += '<div class="pct-body">';
+    var pxi;
+    for (pxi = 0; pxi < pctItem.patients.length; pxi++) {
+      var pt = pctItem.patients[pxi];
+      var sc = getScore(pt, model);
+      var tier = tiers[pt.id];
+      html += '<div class="pct-patient-row' + (n === 4 && equalRanks && equalRanks[pt.id] !== clinRanks[pt.id] ? ' rank-changed' : '') + '">';
+      html += '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px">';
+      html += '<span class="pct-patient-name">' + pt.name + '</span>';
+      html += tierBadge(tier);
+      if (n === 4 && equalRanks && clinRanks && equalRanks[pt.id] !== clinRanks[pt.id]) {
+        var dir = equalRanks[pt.id] - clinRanks[pt.id];
+        html += '<span class="rank-badge ' + (dir > 0 ? 'rank-up' : 'rank-down') + '">' + (dir > 0 ? '&#9650;' : '&#9660;') + ' rank</span>';
+      }
+      html += '</div>';
+      html += '<div style="font-size:11px;color:#6b7280">' + pt.diagnosis + '</div>';
+      if (n === 4) {
+        var eqSc = getScore(pt, 'equal');
+        html += '<div style="font-size:11px;margin-top:2px">Equal: <span style="color:#4b5563">' + eqSc + '</span> &rarr; Clinical: <strong style="color:#1d4ed8">' + sc + '</strong></div>';
+      } else if (n === 5) {
+        // Weight balance
+        var admS = 0, dailyS = 0, fixedS = 0, ii3;
+        for (ii3 = 0; ii3 < INPUTS.length; ii3++) {
+          var inp3 = INPUTS[ii3];
+          var raw3 = getRawScore(inp3, pt[inp3.key]);
+          var ew3 = getEffectiveWeight(inp3, pt.days);
+          if (inp3.dynamicType === 'admission') admS += raw3 * ew3;
+          else if (inp3.dynamicType === 'fixed') fixedS += raw3 * ew3;
+          else dailyS += raw3 * ew3;
+        }
+        var dynT = admS + dailyS + fixedS;
+        var ap = dynT > 0 ? Math.round(admS / dynT * 100) : 0;
+        var dp = dynT > 0 ? Math.round(dailyS / dynT * 100) : 0;
+        var fp = Math.max(0, 100 - ap - dp);
+        html += '<div style="font-size:11px;margin-top:2px">Day ' + pt.days + ' &mdash; Score: <strong style="color:#6d28d9">' + sc + '</strong></div>';
+        html += '<div style="font-size:10px;color:#6b7280">Adm ' + ap + '% / Daily ' + dp + '% / Fixed ' + fp + '%</div>';
+        html += '<div class="wb-bar"><div class="wb-adm" style="width:' + ap + '%"></div><div class="wb-daily" style="width:' + dp + '%"></div><div class="wb-fixed" style="width:' + fp + '%"></div></div>';
+      } else {
+        html += '<div style="font-size:11px;font-weight:700;color:#185630;margin-top:2px">Score: ' + sc + '</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+    html += '<div class="pct-total"><span>Total Load</span><strong style="color:#185630">' + r1(pctItem.total) + '</strong></div>';
+    html += '<div style="padding:0 14px 10px">';
+    html += '<div class="load-bar-bg"><div class="load-bar-fill" style="width:' + bp + '%;background:' + (over ? '#f59e0b' : '#185630') + '"></div></div>';
+    if (over) html += '<div class="overload-tag">&#9888; High load — review assignment</div>';
+    html += '</div>';
+    html += '</div>';
+  }
+  html += '</div>';
+  document.getElementById('screen-' + n).innerHTML = html;
+}
+
+// ============================================================
+// SCREEN 6: Calculation Transparency
+// ============================================================
+function renderScreen6() {
+  var pid = state.calcPatient;
+  var pat = state.patients[0];
+  var i;
+  for (i = 0; i < state.patients.length; i++) {
+    if (state.patients[i].id === pid) { pat = state.patients[i]; break; }
+  }
+
+  var tEq = getTiers(state.patients, 'equal');
+  var tCl = getTiers(state.patients, 'clinical');
+  var tDy = getTiers(state.patients, 'dynamic');
+  var eqSc = getScore(pat, 'equal');
+  var clSc = getScore(pat, 'clinical');
+  var dySc = getScore(pat, 'dynamic');
+
+  var html = '<div class="screen-heading">Calculation Transparency</div>';
+  html += '<div class="screen-sub">Full score breakdown for selected patient under all three weighting models.</div>';
+
+  // Patient selector
+  html += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">';
+  html += '<span style="font-size:12px;font-weight:600;color:#374151">Select patient:</span>';
+  html += '<select onchange="setCalcPatient(parseInt(this.value,10))">';
+  for (i = 0; i < state.patients.length; i++) {
+    var pt2 = state.patients[i];
+    html += '<option value="' + pt2.id + '"' + (pt2.id === pid ? ' selected' : '') + '>' + pt2.name + ' — ' + pt2.diagnosis + '</option>';
+  }
+  html += '</select></div>';
+
+  // Summary header card
+  html += '<div class="card" style="margin-bottom:16px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">';
+  html += '<div><div style="font-weight:700;font-size:15px">' + pat.name + '</div>';
+  html += '<div style="font-size:12px;color:#6b7280">' + pat.diagnosis + ' | Age ' + pat.age + ' | Day ' + pat.days + '</div></div>';
+  html += '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">';
+  html += '<div style="text-align:center"><div style="font-size:10px;font-weight:700;color:#4b5563;text-transform:uppercase;letter-spacing:.05em">Equal</div><div style="font-size:22px;font-weight:800;color:#4b5563">' + eqSc + '</div>' + tierBadge(tEq[pat.id]) + '</div>';
+  html += '<div style="text-align:center"><div style="font-size:10px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:.05em">Clinical</div><div style="font-size:22px;font-weight:800;color:#1d4ed8">' + clSc + '</div>' + tierBadge(tCl[pat.id]) + '</div>';
+  html += '<div style="text-align:center"><div style="font-size:10px;font-weight:700;color:#6d28d9;text-transform:uppercase;letter-spacing:.05em">Dynamic</div><div style="font-size:22px;font-weight:800;color:#6d28d9">' + dySc + '</div>' + tierBadge(tDy[pat.id]) + '</div>';
+  html += '</div></div>';
+
+  // Table
+  html += '<div style="overflow-x:auto"><table class="calc-table">';
+  html += '<thead><tr>';
+  html += '<th style="min-width:160px">Input</th>';
+  html += '<th style="min-width:120px">Source / Cadence</th>';
+  html += '<th>Raw</th>';
+  html += '<th style="min-width:140px">Clinical Meaning</th>';
+  html += '<th style="color:#4b5563">Eq Wt</th>';
+  html += '<th style="color:#4b5563">Eq Score</th>';
+  html += '<th style="color:#1d4ed8">Clin Wt</th>';
+  html += '<th style="color:#1d4ed8">Clin Score</th>';
+  html += '<th style="color:#6d28d9">Dyn Wt</th>';
+  html += '<th style="color:#6d28d9">Dyn Score</th>';
+  html += '</tr></thead><tbody>';
+
+  var secTotals = {}, si;
+  for (si = 0; si < SECTIONS.length; si++) secTotals[SECTIONS[si].key] = {eq:0,cl:0,dy:0};
+
+  for (si = 0; si < SECTIONS.length; si++) {
+    var sec = SECTIONS[si];
+    html += '<tr class="sec-row-tr"><td colspan="10">' + sec.label + '</td></tr>';
+    var ii;
+    for (ii = 0; ii < INPUTS.length; ii++) {
+      var inp = INPUTS[ii];
+      if (inp.section !== sec.key) continue;
+      var raw = getRawScore(inp, pat[inp.key]);
+      var desc = getOptionDesc(inp, pat[inp.key]);
+      var ew = getEffectiveWeight(inp, pat.days);
+      var eqC = raw;
+      var clC = r2(raw * inp.clinicalWeight);
+      var dyC = r2(raw * ew);
+      secTotals[sec.key].eq += eqC;
+      secTotals[sec.key].cl += clC;
+      secTotals[sec.key].dy += dyC;
+      var dynWtStr = inp.dynamicType === 'fixed' ? inp.clinicalWeight + ' (fixed)' : r2(ew);
+      html += '<tr>';
+      html += '<td style="font-weight:600">' + inp.label + '</td>';
+      html += '<td style="font-size:11px;color:#6b7280">' + inp.source + '<br><em>' + inp.cadence + '</em></td>';
+      html += '<td class="num-cell" style="color:#111827">' + raw + '</td>';
+      html += '<td style="font-size:11px;color:#6b7280">' + desc + '</td>';
+      html += '<td class="num-cell" style="color:#4b5563">1.0</td>';
+      html += '<td class="num-cell" style="color:#4b5563">' + eqC + '</td>';
+      html += '<td class="num-cell" style="color:#1d4ed8">' + inp.clinicalWeight + '</td>';
+      html += '<td class="num-cell" style="color:#1d4ed8">' + clC + '</td>';
+      html += '<td class="num-cell" style="color:#6d28d9">' + dynWtStr + '</td>';
+      html += '<td class="num-cell" style="color:#6d28d9">' + dyC + '</td>';
+      html += '</tr>';
+    }
+    html += '<tr style="background:#f0fdf4">';
+    html += '<td colspan="4" style="font-size:11px;font-weight:700;color:#185630;padding-left:20px">' + sec.label + ' subtotal</td>';
+    html += '<td></td><td class="num-cell" style="font-weight:700">' + r1(secTotals[sec.key].eq) + '</td>';
+    html += '<td></td><td class="num-cell" style="font-weight:700">' + r1(secTotals[sec.key].cl) + '</td>';
+    html += '<td></td><td class="num-cell" style="font-weight:700">' + r1(secTotals[sec.key].dy) + '</td>';
+    html += '</tr>';
+  }
+
+  html += '<tr class="total-row">';
+  html += '<td colspan="4">Grand Total</td>';
+  html += '<td></td><td class="num-cell" style="color:#4b5563">' + eqSc + '</td>';
+  html += '<td></td><td class="num-cell" style="color:#1d4ed8">' + clSc + '</td>';
+  html += '<td></td><td class="num-cell" style="color:#6d28d9">' + dySc + '</td>';
+  html += '</tr>';
+  html += '</tbody></table></div>';
+
+  // Plain-language summary
+  html += '<div class="card" style="margin-top:16px">';
+  html += '<div style="font-weight:700;font-size:13px;margin-bottom:8px">Score Interpretation</div>';
+  html += buildCalcSummary(pat, tEq, tCl, tDy);
+  html += '</div>';
+
+  document.getElementById('screen-6').innerHTML = html;
+}
+
+function buildCalcSummary(pat, tEq, tCl, tDy) {
+  var eqSc = getScore(pat, 'equal');
+  var clSc = getScore(pat, 'clinical');
+  var dySc = getScore(pat, 'dynamic');
+  var html = '<div style="font-size:12px;color:#374151;line-height:1.9">';
+  html += '<strong>' + pat.name + '</strong> (Day ' + pat.days + ', ' + pat.diagnosis + ') scores ';
+  html += eqSc + ' under Equal Weighting (<strong>' + tEq[pat.id] + '</strong> tier), ';
+  html += clSc + ' under Clinical Weighting (<strong>' + tCl[pat.id] + '</strong> tier), and ';
+  html += dySc + ' under Dynamic Weighting (<strong>' + tDy[pat.id] + '</strong> tier).<br>';
+
+  // Key drivers
+  var topInputs = [], ii;
+  for (ii = 0; ii < INPUTS.length; ii++) {
+    var raw = getRawScore(INPUTS[ii], pat[INPUTS[ii].key]);
+    if (raw > 0) topInputs.push({label: INPUTS[ii].label, raw: raw, cw: INPUTS[ii].clinicalWeight});
+  }
+  topInputs.sort(function(a, b) { return (b.raw * b.cw) - (a.raw * a.cw); });
+  if (topInputs.length > 0) {
+    html += 'Primary demand drivers: ';
+    var drivers = [];
+    var di;
+    for (di = 0; di < Math.min(3, topInputs.length); di++) {
+      drivers.push('<strong>' + topInputs[di].label + '</strong> (raw ' + topInputs[di].raw + ')');
+    }
+    html += drivers.join(', ') + '.<br>';
+  }
+
+  if (clSc > eqSc * 1.1) html += 'Clinical score is significantly higher than Equal because this patient\'s high-severity inputs align with heavily weighted clinical fields. ';
+  if (pat.days <= 4) html += 'Under Dynamic Weighting, early-stay admission inputs (BMAT, Apathy) are amplified to 1.5&times; clinical weight on Day ' + pat.days + '. ';
+  else if (pat.days >= 10) html += 'With ' + pat.days + ' days of admission, daily observed inputs carry 1.25&times; clinical weight under Dynamic Weighting. ';
+
+  html += '<br><strong>Operational note:</strong> Under the currently active model (' + modelName(state.lastModel) + '), this patient is <strong>' + tiers_for_model(pat.id, state.lastModel, tEq, tCl, tDy) + ' tier</strong>. ';
+  html += 'High-tier patients warrant careful PCT assignment and scheduling consideration to avoid downstream therapy delays.';
+  html += '</div>';
+  return html;
+}
+
+function tiers_for_model(id, model, tEq, tCl, tDy) {
+  if (model === 'clinical') return tCl[id];
+  if (model === 'dynamic') return tDy[id];
+  return tEq[id];
+}
+
+// ============================================================
+// SCREEN 7 HELPERS
+// ============================================================
+function s7ToMin(t) {
+  var ci = t.indexOf(':');
+  var h = parseInt(t.substring(0, ci), 10);
+  var rest = t.substring(ci + 1);
+  var m = parseInt(rest, 10);
+  var pm = rest.indexOf('PM') !== -1;
+  if (pm && h !== 12) h += 12;
+  if (!pm && h === 12) h = 0;
+  return h * 60 + m - 420;
+}
+
+function s7WinLoad(wi) {
+  var ws = wi * 30, we = ws + 30, tot = 0, i, p, ps;
+  for (i = 0; i < state.patients.length; i++) {
+    p = state.patients[i];
+    ps = s7ToMin(state.s7.times[p.id]);
+    if (ps < we && ps + 60 > ws) tot += getScore(p, state.s7.model);
+  }
+  return tot;
+}
+
+function s7AllLoads() {
+  var a = [], i; for (i = 0; i < 10; i++) a.push(s7WinLoad(i)); return a;
+}
+
+function s7BannerLevel(loads) {
+  var mx = 0, mp = 0, i;
+  for (i = 0; i < loads.length; i++) if (loads[i] > mx) mx = loads[i];
+  for (i = 0; i < state.patients.length; i++) mp += getScore(state.patients[i], state.s7.model);
+  if (mp === 0) return 'green';
+  var r = mx / mp;
+  if (r >= 0.75) return 'red';
+  if (r >= 0.50) return 'amber';
+  return 'green';
+}
+
+function s7GetFlags(tiers, loads) {
+  var flags = [], i, j, p, ps, ws, we, hc;
+  for (i = 0; i < 10; i++) {
+    if (loads[i] === 0) continue;
+    ws = i * 30; we = ws + 30; hc = 0;
+    for (j = 0; j < state.patients.length; j++) {
+      p = state.patients[j]; ps = s7ToMin(state.s7.times[p.id]);
+      if (ps < we && ps + 60 > ws && tiers[p.id] === 'high') hc++;
+    }
+    if (hc >= 2) flags.push({color:'red', msg: S7_SLOTS[i] + ' window — ' + hc + ' high demand patients scheduled simultaneously. Consider moving one to a later slot.'});
+  }
+  var sorted = state.patients.slice().sort(function(a,b){ return s7ToMin(state.s7.times[a.id]) - s7ToMin(state.s7.times[b.id]); });
+  if (sorted.length > 0 && tiers[sorted[0].id] === 'high') flags.push({color:'amber', msg: sorted[0].name + ' is highest demand and scheduled first — consider a later slot.'});
+  for (i = 0; i < state.patients.length; i++) {
+    p = state.patients[i];
+    if (p.daysUntilDischarge <= 5) flags.push({color:'amber', msg: p.name + ' — ' + p.daysUntilDischarge + ' day' + (p.daysUntilDischarge === 1 ? '' : 's') + ' until discharge, slot opening soon.'});
+  }
+  for (i = 0; i < state.patients.length; i++) {
+    p = state.patients[i];
+    if (state.s7.prefs[p.id] === 'pm' && s7ToMin(state.s7.times[p.id]) < 180) flags.push({color:'amber', msg: p.name + ' prefers afternoon but is scheduled at ' + state.s7.times[p.id] + '.'});
+  }
+  return flags;
+}
+
+function s7ChangeModel(v) { state.s7.model = v; state.lastModel = v; updateBadge(); renderScreen7(); }
+function s7ToggleWarnings() { state.s7.showWarnings = !state.s7.showWarnings; renderScreen7(); }
+function s7ToggleFloorLoad() { state.s7.showFloorLoad = !state.s7.showFloorLoad; renderScreen7(); }
+function s7ChangeTime(id, t) { state.s7.times[id] = t; renderScreen7(); }
+function s7CyclePref(id) {
+  var c = state.s7.prefs[id];
+  state.s7.prefs[id] = c === 'none' ? 'am' : (c === 'am' ? 'pm' : 'none');
+  renderScreen7();
+}
+
+function s7ToggleBtn(fn, active, lbl) {
+  var bg = active ? '#185630' : '#d1d5db';
+  var kp = active ? 'right:2px' : 'left:2px';
+  return '<div style="display:flex;align-items:center;gap:7px">'
+    + '<span style="font-size:12px;font-weight:600;color:#374151">' + lbl + '</span>'
+    + '<button onclick="' + fn + '" style="width:38px;height:22px;border-radius:11px;border:none;cursor:pointer;background:' + bg + ';position:relative;flex-shrink:0">'
+    + '<span style="position:absolute;width:18px;height:18px;background:white;border-radius:50%;top:2px;' + kp + ';box-shadow:0 1px 2px rgba(0,0,0,.25)"></span>'
+    + '</button></div>';
+}
+
+function s7BuildTimeline(tiers) {
+  var model = state.s7.model;
+  var html = '<div style="background:white;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden">';
+  // Time axis
+  html += '<div style="position:relative;height:28px;border-bottom:2px solid #e5e7eb;background:#f9fafb">';
+  var ti, lp, xf;
+  for (ti = 0; ti <= 10; ti++) {
+    lp = ti * 10;
+    xf = ti === 0 ? 'none' : (ti === 10 ? 'translateX(-100%)' : 'translateX(-50%)');
+    html += '<span style="position:absolute;left:' + lp + '%;transform:' + xf + ';top:7px;font-size:10px;color:#6b7280;font-weight:600;white-space:nowrap">' + S7_LABELS[ti] + '</span>';
+    if (ti > 0 && ti < 10) html += '<div style="position:absolute;left:' + lp + '%;top:0;bottom:0;width:1px;background:#e5e7eb"></div>';
+  }
+  html += '</div>';
+  // Patient rows
+  var pi, pat, score, tier, sm, lp2, bc, nd, pref, pm2, rowBg, gi, oi, ph;
+  for (pi = 0; pi < state.patients.length; pi++) {
+    pat = state.patients[pi];
+    score = getScore(pat, model);
+    tier = tiers[pat.id];
+    sm = s7ToMin(state.s7.times[pat.id]);
+    lp2 = sm / 300 * 100;
+    bc = tier === 'high' ? '#dc2626' : (tier === 'medium' ? '#d97706' : '#16a34a');
+    nd = pat.daysUntilDischarge <= 5;
+    pref = state.s7.prefs[pat.id];
+    pm2 = (pref === 'pm' && sm < 180);
+    rowBg = pm2 ? '#fffdf5' : (pi % 2 === 0 ? '#fafafa' : 'white');
+    html += '<div style="position:relative;height:100px;border-bottom:1px solid #f0f0f0;background:' + rowBg + '">';
+    // grid lines
+    for (gi = 1; gi < 10; gi++) html += '<div style="position:absolute;left:' + (gi * 10) + '%;top:0;bottom:0;width:1px;background:#f3f4f6;pointer-events:none"></div>';
+    // block
+    html += '<div style="position:absolute;left:calc(' + lp2 + '% + 2px);width:calc(20% - 4px);top:7px;bottom:7px;'
+      + 'background:white;border:' + (nd ? '2px dashed #d1d5db' : '1px solid #e5e7eb') + ';border-left:4px solid ' + bc + ';'
+      + 'border-radius:5px;padding:5px 7px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)">';
+    html += '<div style="font-weight:700;font-size:12px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + pat.name + '</div>';
+    html += '<div style="display:flex;align-items:center;gap:4px;margin-top:2px">' + fmtScore(score) + ' ' + tierBadge(tier) + '</div>';
+    html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:3px">';
+    if (nd) {
+      html += '<span style="font-size:10px;font-weight:700;color:#d97706;background:#fef3c7;border:1px solid #fcd34d;padding:1px 5px;border-radius:3px">' + pat.daysUntilDischarge + 'd dc</span>';
+    } else {
+      html += '<span style="font-size:10px;color:#9ca3af">' + pat.daysUntilDischarge + 'd to dc</span>';
+    }
+    if (pref === 'am') {
+      ph = '<span onclick="s7CyclePref(' + pat.id + ')" style="background:#dcfce7;color:#166534;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;cursor:pointer" title="For planning purposes only — pending compliance review">AM</span>';
+    } else if (pref === 'pm') {
+      ph = '<span onclick="s7CyclePref(' + pat.id + ')" style="background:#dbeafe;color:#1e40af;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;cursor:pointer" title="For planning purposes only — pending compliance review">PM</span>';
+    } else {
+      ph = '<span onclick="s7CyclePref(' + pat.id + ')" style="display:inline-block;width:9px;height:9px;background:#d1d5db;border-radius:50%;cursor:pointer" title="For planning purposes only — pending compliance review"></span>';
+    }
+    html += ph + '</div>';
+    html += '<div style="margin-top:4px"><select onchange="s7ChangeTime(' + pat.id + ',this.value)" style="font-size:10px;padding:2px 3px;width:100%;border-radius:3px">';
+    for (oi = 0; oi < S7_SLOTS.length; oi++) {
+      html += '<option value="' + S7_SLOTS[oi] + '"' + (state.s7.times[pat.id] === S7_SLOTS[oi] ? ' selected' : '') + '>' + S7_SLOTS[oi] + '</option>';
+    }
+    html += '</select></div>';
+    html += '</div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function s7BuildDemandBar(loads) {
+  var mx = 0, i; for (i = 0; i < loads.length; i++) if (loads[i] > mx) mx = loads[i];
+  var html = '<div style="margin-top:12px;background:white;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px 10px">';
+  html += '<div style="font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">PCT Demand by Time Window</div>';
+  html += '<div style="display:flex;gap:3px;height:44px;align-items:flex-end">';
+  for (i = 0; i < 10; i++) {
+    var ld = loads[i];
+    var hp = mx > 0 ? (ld > 0 ? Math.max(5, Math.round(ld / mx * 100)) : 0) : 0;
+    var r = mx > 0 ? ld / mx : 0;
+    var col = r >= 0.75 ? '#dc2626' : (r >= 0.50 ? '#d97706' : '#16a34a');
+    html += '<div style="flex:1;background:#f3f4f6;border-radius:3px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden" title="' + S7_LABELS[i] + '–' + S7_LABELS[i + 1] + ': ' + r1(ld) + '">';
+    if (hp > 0) html += '<div style="height:' + hp + '%;background:' + col + ';border-radius:2px 2px 0 0"></div>';
+    html += '</div>';
+  }
+  html += '</div>';
+  html += '<div style="display:flex;gap:3px;margin-top:3px">';
+  for (i = 0; i < 10; i++) html += '<div style="flex:1;text-align:center;font-size:9px;color:#9ca3af">' + S7_LABELS[i] + '</div>';
+  html += '</div></div>';
+  return html;
+}
+
+// ============================================================
+// SCREEN 7: Therapy Scheduling
+// ============================================================
+function renderScreen7() {
+  var model = state.s7.model;
+  var tiers = getTiers(state.patients, model);
+  var loads = s7AllLoads();
+  var bannerLevel = s7BannerLevel(loads);
+  var flags = s7GetFlags(tiers, loads);
+  var highCount = 0, soonCount = 0, totalScore = 0, i;
+  for (i = 0; i < state.patients.length; i++) {
+    var sc0 = getScore(state.patients[i], model);
+    totalScore += sc0;
+    if (tiers[state.patients[i].id] === 'high') highCount++;
+    if (state.patients[i].daysUntilDischarge <= 5) soonCount++;
+  }
+  var avgScore = r1(totalScore / state.patients.length);
+  var html = '';
+
+  // Heading row + stat cards
+  html += '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">';
+  html += '<div><div class="screen-heading">Therapy Scheduling</div>';
+  html += '<div class="screen-sub" style="margin-bottom:0">Slot assignments and floor demand overview. Reassign time slots via dropdowns — demand bar and warnings update in real time.</div></div>';
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  var statDefs = [
+    {l:'Slots Filled', v:'8 of 8'},
+    {l:'High Demand', v:String(highCount)},
+    {l:'Opening ≤5 days', v:String(soonCount)},
+    {l:'Avg Demand', v:String(avgScore)}
+  ];
+  for (i = 0; i < statDefs.length; i++) {
+    html += '<div class="stat-card" style="padding:9px 13px;min-width:80px">';
+    html += '<div class="stat-value" style="font-size:20px">' + statDefs[i].v + '</div>';
+    html += '<div class="stat-label">' + statDefs[i].l + '</div></div>';
+  }
+  html += '</div></div>';
+
+  // Controls bar
+  html += '<div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:white;border:1px solid #e5e7eb;border-radius:8px;padding:10px 16px;margin-bottom:12px">';
+  html += '<div style="display:flex;align-items:center;gap:7px">';
+  html += '<span style="font-size:12px;font-weight:600;color:#374151">Score patients using:</span>';
+  html += '<select onchange="s7ChangeModel(this.value)">';
+  html += '<option value="equal"' + (model === 'equal' ? ' selected' : '') + '>Standard</option>';
+  html += '<option value="clinical"' + (model === 'clinical' ? ' selected' : '') + '>Clinical</option>';
+  html += '<option value="dynamic"' + (model === 'dynamic' ? ' selected' : '') + '>Time-Based</option>';
+  html += '</select></div>';
+  html += s7ToggleBtn('s7ToggleWarnings()', state.s7.showWarnings, 'Show warnings');
+  html += s7ToggleBtn('s7ToggleFloorLoad()', state.s7.showFloorLoad, 'Show floor load');
+  html += '</div>';
+
+  // Banner
+  var bnBg = bannerLevel === 'green' ? '#dcfce7' : (bannerLevel === 'amber' ? '#fef3c7' : '#fee2e2');
+  var bnBd = bannerLevel === 'green' ? '#86efac' : (bannerLevel === 'amber' ? '#fcd34d' : '#fca5a5');
+  var bnCl = bannerLevel === 'green' ? '#166534' : (bannerLevel === 'amber' ? '#92400e' : '#991b1b');
+  var bnTx = bannerLevel === 'green'
+    ? '&#10003; Morning looks well distributed — no major demand clusters detected'
+    : (bannerLevel === 'amber'
+      ? '&#9888; Some demand clustering detected — review flagged windows below'
+      : '&#9888; High demand clustering detected — consider redistributing patients');
+  html += '<div style="padding:10px 16px;background:' + bnBg + ';border:1px solid ' + bnBd + ';border-radius:7px;margin-bottom:12px;font-size:13px;font-weight:600;color:' + bnCl + '">' + bnTx + '</div>';
+
+  // Flags panel
+  if (state.s7.showWarnings) {
+    html += '<div style="background:white;border:1px solid #e5e7eb;border-radius:7px;padding:10px 16px;margin-bottom:14px">';
+    html += '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#374151;margin-bottom:8px">Active Warnings</div>';
+    if (flags.length === 0) {
+      html += '<div style="font-size:12px;color:#6b7280">No active warnings.</div>';
+    } else {
+      for (i = 0; i < flags.length; i++) {
+        var f = flags[i];
+        var fbg = f.color === 'red' ? '#fee2e2' : '#fef3c7';
+        var fc = f.color === 'red' ? '#991b1b' : '#92400e';
+        html += '<div style="padding:6px 10px;margin-bottom:5px;border-radius:5px;background:' + fbg + ';color:' + fc + ';font-size:12px;font-weight:500">';
+        html += (f.color === 'red' ? '&#9888; ' : '&#9651; ') + f.msg;
+        html += '</div>';
+      }
+    }
+    html += '</div>';
+  }
+
+  // Timeline
+  html += s7BuildTimeline(tiers);
+
+  // Demand bar
+  if (state.s7.showFloorLoad) html += s7BuildDemandBar(loads);
+
+  document.getElementById('screen-7').innerHTML = html;
+}
+
+// ============================================================
+// STATE MUTATIONS
+// ============================================================
+function updateField(patientId, field, value) {
+  var i;
+  for (i = 0; i < state.patients.length; i++) {
+    if (state.patients[i].id === patientId) {
+      state.patients[i][field] = value;
+      break;
+    }
+  }
+  renderCurrentScreen();
+}
+
+function setPCT(n) {
+  state.pctCount = n;
+  renderCurrentScreen();
+}
+
+function swapSlot(fromIdx, toPatientId) {
+  var slots = state.scheduleSlots;
+  var currentId = slots[fromIdx];
+  if (currentId === toPatientId) return;
+  var otherIdx = -1, i;
+  for (i = 0; i < slots.length; i++) {
+    if (slots[i] === toPatientId) { otherIdx = i; break; }
+  }
+  if (otherIdx === -1) return;
+  slots[fromIdx] = toPatientId;
+  slots[otherIdx] = currentId;
+  renderScreen7();
+}
+
+function setCalcPatient(id) {
+  state.calcPatient = id;
+  renderScreen6();
+}
+
+function toggleLegend4() {
+  state.legendOpen4 = !state.legendOpen4;
+  renderPCTScreen(4);
+}
+
+function toggleLegend5() {
+  state.legendOpen5 = !state.legendOpen5;
+  renderPCTScreen(5);
+}
+
+// ============================================================
+// NAV & BADGE
+// ============================================================
+function updateBadge() {
+  var badge = document.getElementById('model-badge');
+  if (!badge) return;
+  var m = state.lastModel;
+  badge.className = m === 'clinical' ? 'badge-clinical' : (m === 'dynamic' ? 'badge-dynamic' : 'badge-equal');
+  badge.innerHTML = modelName(m);
+}
+
+function renderCurrentScreen() {
+  try { renderScreenById(state.currentScreen); }
+  catch(e) { console.error('Render error:', e); }
+}
+
+function renderScreenById(n) {
+  if (n === 1) renderScreen1();
+  else if (n === 2) renderScreen2();
+  else if (n === 3) renderPCTScreen(3);
+  else if (n === 4) renderPCTScreen(4);
+  else if (n === 5) renderPCTScreen(5);
+  else if (n === 6) renderScreen6();
+  else if (n === 7) renderScreen7();
+}
+
+function switchScreen(n) {
+  if (n === 3) state.lastModel = 'equal';
+  else if (n === 4) state.lastModel = 'clinical';
+  else if (n === 5) state.lastModel = 'dynamic';
+
+  var prev = document.getElementById('screen-' + state.currentScreen);
+  if (prev) prev.className = 'screen';
+  var next = document.getElementById('screen-' + n);
+  if (next) next.className = 'screen active';
+
+  var btns = document.querySelectorAll('.nav-btn'), i;
+  for (i = 0; i < btns.length; i++) {
+    btns[i].className = (i + 1 === n) ? 'nav-btn active' : 'nav-btn';
+  }
+
+  state.currentScreen = n;
+  updateBadge();
+
+  try { renderScreenById(n); }
+  catch(e) {
+    var el = document.getElementById('screen-' + n);
+    if (el) el.innerHTML = '<div style="padding:24px;color:#991b1b;font-size:13px"><strong>Render error:</strong> ' + e.message + '</div>';
+    console.error('switchScreen(' + n + ') error:', e);
+  }
+}
+
+// Expose globals for onclick
+window.switchScreen = switchScreen;
+window.setPCT = setPCT;
+window.swapSlot = swapSlot;
+window.setCalcPatient = setCalcPatient;
+window.toggleLegend4 = toggleLegend4;
+window.toggleLegend5 = toggleLegend5;
+window.updateField = updateField;
+window.s7ChangeModel = s7ChangeModel;
+window.s7ToggleWarnings = s7ToggleWarnings;
+window.s7ToggleFloorLoad = s7ToggleFloorLoad;
+window.s7ChangeTime = s7ChangeTime;
+window.s7CyclePref = s7CyclePref;
+
+// ============================================================
+// INIT
+// ============================================================
+function _initApp() {
+  try {
+    updateBadge();
+    renderScreen1();
+  } catch(err) {
+    var errDiv = document.getElementById('init-error');
+    if (errDiv) {
+      errDiv.style.display = 'block';
+      errDiv.innerHTML = '<strong>Initialization error — please report this message:</strong><br>' + err.message + '<pre style="font-size:11px;margin-top:8px;white-space:pre-wrap">' + (err.stack || '') + '</pre>';
+    }
+    var s1 = document.getElementById('screen-1');
+    if (s1) s1.innerHTML = '<div style="padding:24px;color:#991b1b">Failed to initialize. See error above.</div>';
+    console.error('Morning Prep Demand Tool init error:', err);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', _initApp);
+} else {
+  _initApp();
+}
+
+})();
+<\/script>
+</body>
+</html>
+`;
+try {
+  var blob = new Blob([acuityHTML], {type:'text/html'});
+  document.getElementById('acuity-frame').src = URL.createObjectURL(blob);
+} catch(e) {
+  document.getElementById('acuity-frame').style.display = 'none';
+  document.querySelector('#p1 .demo-wrap').insertAdjacentHTML('beforeend','<div style="padding:20px;color:#991b1b;font-size:13px">Failed to load dashboard: ' + e.message + '</div>');
+}
+})();
+
+</script>
+</body>
+</html>
